@@ -1,0 +1,30 @@
+{
+  "name": "Salt Lake County demonstration",
+  "treatment": "Hypothetical mobile treatment",
+  "baseline_label": "Illustrative baseline",
+  "candidate_hours": [
+    {"date": "2026-12-07", "site": "downtown", "start": 480, "end": 795},
+    {"date": "2026-12-07", "site": "west", "start": 480, "end": 795},
+    {"date": "2026-12-08", "site": "downtown", "start": 480, "end": 795},
+    {"date": "2026-12-08", "site": "south", "start": 705, "end": 1020},
+    {"date": "2026-12-09", "site": "south", "start": 480, "end": 795},
+    {"date": "2026-12-09", "site": "west", "start": 705, "end": 1020},
+    {"date": "2026-12-10", "site": "downtown", "start": 705, "end": 1020},
+    {"date": "2026-12-10", "site": "south", "start": 480, "end": 795},
+    {"date": "2026-12-11", "site": "south", "start": 705, "end": 1020},
+    {"date": "2026-12-11", "site": "west", "start": 480, "end": 795}
+  ],
+  "fixed": [
+    {"date": "2026-12-07", "site": "central", "start": 480, "end": 900},
+    {"date": "2026-12-08", "site": "central", "start": 480, "end": 900},
+    {"date": "2026-12-09", "site": "central", "start": 480, "end": 900},
+    {"date": "2026-12-10", "site": "central", "start": 480, "end": 900},
+    {"date": "2026-12-11", "site": "central", "start": 480, "end": 900}
+  ],
+  "published": [
+    {"date": "2026-12-08", "site": "downtown", "start": 480, "end": 795},
+    {"date": "2026-12-09", "site": "south", "start": 480, "end": 795},
+    {"date": "2026-12-10", "site": "south", "start": 480, "end": 795},
+    {"date": "2026-12-11", "site": "west", "start": 480, "end": 795}
+  ]
+}

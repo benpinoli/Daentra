@@ -1,0 +1,44 @@
+name: daentra
+x-app: &app
+  build: .
+  image: daentra-local
+  environment:
+    DAENTRA_DATABASE_URL: postgresql+psycopg://daentra:${DAENTRA_DB_PASSWORD:-daentra-local-only}@db:5432/daentra
+  volumes:
+    - coverage:/var/lib/daentra
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: daentra
+      POSTGRES_USER: daentra
+      POSTGRES_PASSWORD: ${DAENTRA_DB_PASSWORD:-daentra-local-only}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "daentra", "-d", "daentra"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  worker:
+    <<: *app
+    command: ["worker"]
+
+volumes:
+  db:
+  coverage:

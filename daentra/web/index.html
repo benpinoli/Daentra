@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daentra · Mobile care planner</title>
+  <link rel="stylesheet" href="planner.css">
+  <script type="module" src="planner.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="./" class="wordmark">Daentra</a>
+      <div class="account" id="account" hidden><span id="tenant"></span><button type="button" class="quiet" id="disconnect">Sign out</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="card connect" id="connection">
+      <h1>Mobile care planner</h1>
+      <form id="connect-form">
+        <label for="token">Organization access token</label>
+        <div class="inline"><input id="token" type="password" autocomplete="off" required><button>Sign in</button></div>
+      </form>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="workspace" hidden>
+      <header class="heading">
+        <div><h1>Plan your mobile care schedule</h1><p id="period"></p></div>
+        <label>Program <select id="program"></select></label>
+      </header>
+      <div class="workspace">
+        <aside>
+          <section class="card padded" aria-labelledby="settings-title">
+            <h2 id="settings-title">Scenario settings</h2>
+            <form id="scenario">
+              <div class="pair">
+                <label>Vans <input id="vans" type="number" min="1" max="100" value="1" required></label>
+                <label>Shifts this week <input id="shifts" type="number" min="1" max="700" value="4"></label>
+              </div>
+              <div class="pair">
+                <label>Weekly hours <input id="hours" type="number" min="0.016" max="16800" step="any" value="21" required></label>
+                <label>Budget <select id="budget"><option value="exact">Use all hours</option><option value="maximum">At most</option></select></label>
+              </div>
+              <label>Households to prioritize
+                <select id="weights"><option value="households">All households</option><option value="without_vehicle">Without a vehicle</option></select>
+              </label>
+              <fieldset>
+                <legend>Candidate shift windows</legend>
+                <div id="windows"></div>
+                <button class="quiet" type="button" id="add-window">Add window</button>
+                <p class="note">Leave empty to use approved shifts.</p>
+              </fieldset>
+              <fieldset id="sites"><legend>Required stops</legend></fieldset>
+              <details>
+                <summary>Advanced constraints</summary>
+                <label>Daily van limits (JSON) <textarea id="daily" placeholder='[{"date":"2026-12-07","vans":0}]'></textarea></label>
+                <label>Locked shifts (JSON) <textarea id="locked" placeholder='[{"date":"2026-12-08","site":"eastside","start":480,"end":795}]'></textarea></label>
+                <label>Area access floors (JSON) <textarea id="floors" placeholder='[{"area":"Baker","minimum_days":2,"minimum_households":10}]'></textarea></label>
+              </details>
+              <button id="optimize">Optimize schedule</button>
+            </form>
+          </section>
+          <section class="card padded" aria-labelledby="runs-title">
+            <h2 id="runs-title">Saved runs</h2>
+            <label>Run <select id="runs"><option value="">Choose a run</option></select></label>
+          </section>
+          <details class="card padded" id="program-editor" hidden>
+            <summary>Edit program configuration</summary>
+            <form id="program-form">
+              <label>Program JSON <textarea id="program-config" rows="12" required></textarea></label>
+              <button>Save revision</button>
+            </form>
+          </details>
+        </aside>
+        <div class="results">
+          <section class="metrics" aria-label="Schedule comparison">
+            <div class="card metric"><h2>Added household-days</h2><strong id="added">—</strong><p id="change">Beyond fixed clinics</p></div>
+            <div class="card metric"><h2>Household-days per van-hour</h2><strong id="rate">—</strong><p id="previous-rate">Published and optimized</p></div>
+            <div class="card metric"><h2>Van service hours</h2><strong id="used">—</strong><p id="previous-hours">Per service week</p></div>
+          </section>
+          <section class="card" aria-labelledby="map-title">
+            <header class="panel">
+              <div><h2 id="map-title">Weekly access change</h2><p id="mode"></p></div>
+              <div class="map-controls">
+                <label>Show vans on <select id="day"></select></label>
+                <label>Schedule <select id="layer"><option value="optimized">Optimized</option><option value="published" id="baseline-layer">Published</option></select></label>
+              </div>
+            </header>
+            <div class="map">
+              <canvas id="map" aria-label="Map of access changes and van stops. Use the area selector to read access by area."></canvas>
+              <div class="map-buttons"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="recenter" aria-label="Recenter">↺</button></div>
+              <a class="map-attribution" id="osm-attribution" href="https://www.openstreetmap.org/copyright" hidden>© OpenStreetMap contributors</a>
+            </div>
+            <div class="legend"><span class="loss">Fewer days</span><span class="same">No change</span><span class="gain">More days</span><span class="unknown">Unknown</span><span class="stop">Scheduled van</span></div>
+            <div class="inspector"><label>Inspect an area <select id="areas"></select></label><p id="area-details"></p><p id="van-details"></p></div>
+          </section>
+          <section class="card" aria-labelledby="schedule-title">
+            <header class="panel"><div><h2 id="schedule-title">Weekly schedule</h2><p id="run-summary">Choose settings and run the optimizer.</p></div>
+              <div class="inline"><button id="approve" type="button" hidden>Approve</button><button id="export" type="button" hidden>Download CSV</button></div>
+            </header>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col" id="baseline-heading">Published</th><th scope="col">Optimized</th></tr></thead><tbody id="schedule"></tbody></table></div>
+          </section>
+          <details class="card padded"><summary>Coverage and data sources</summary><p id="known"></p><ul id="sources"></ul></details>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

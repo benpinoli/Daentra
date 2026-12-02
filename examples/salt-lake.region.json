@@ -1,0 +1,21 @@
+{
+  "name": "Salt Lake County public-data example",
+  "week": "2026-12-07",
+  "timezone": "America/Denver",
+  "census_year": 2024,
+  "counties": {"49035": "Salt Lake County"},
+  "sites": [
+    {"id": "downtown", "name": "Downtown example stop", "lat": 40.7608, "lon": -111.891},
+    {"id": "south", "name": "South Salt Lake example stop", "lat": 40.7192, "lon": -111.885},
+    {"id": "west", "name": "West Valley example stop", "lat": 40.6985, "lon": -111.956},
+    {"id": "central", "name": "Central example clinic", "lat": 40.756, "lon": -111.865}
+  ],
+  "grid": {"start": 330, "end": 1230, "step": 15},
+  "streets": {
+    "location": "https://download.geofabrik.de/north-america/us/utah-latest.osm.pbf",
+    "attribution": "© OpenStreetMap contributors, Geofabrik Utah extract"
+  },
+  "gtfs": [
+    {"location": "https://gtfsfeed.rideuta.com/GTFS.zip", "attribution": "Utah Transit Authority scheduled GTFS"}
+  ]
+}

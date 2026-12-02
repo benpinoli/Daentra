@@ -1,8 +1,24 @@
 # Daentra
 
-Daentra plans mobile care shifts and compares their geographic reach against a hospital’s published schedule. The current demo uses Denver Health’s Eastside and Westside mobile treatment stops, with Pavilion K as a fixed site. It compares household access using scheduled transit and approximate walks.
+Daentra schedules mobile care vans and compares modeled access with a baseline schedule. Planners can change fleet size, hours, site requirements, and access floors. The map shows where households gain or lose reachable days. Approved plans can be downloaded as a dated schedule with site coordinates and local hours.
 
-## Run the demo
+## Run the planner
+
+Use these commands from a repository checkout with Docker Compose installed.
+
+```sh
+docker compose up --build -d --wait
+docker compose exec api daentra seed-denver
+docker compose exec api daentra token --tenant denver --role admin --subject "Local planner"
+```
+
+Open [the local planner](http://127.0.0.1:8000/planner/) and sign in with the token printed by the last command. Choose **Optimize schedule** to solve the one-van Denver reference case. Change vans, shifts, or the weekly hours to explore a new scenario. Approve a result to download its CSV. The services and data survive restarts.
+
+For a lighter local setup, run `uv sync --locked`. Then use `uv run daentra seed-denver` and `uv run daentra token --tenant denver --role admin --subject "Local planner"`. Start `uv run daentra worker` in one terminal and `uv run daentra serve` in another. This uses SQLite and local coverage files. The API schema is at [the local API docs](http://127.0.0.1:8000/docs).
+
+[Onboard a region](docs/operator-guide.md) · [Backend architecture](docs/backend-architecture.md) · [Validation results](docs/validation.md)
+
+## Run the static Denver demo
 
 From the repository root, run the static site with Python 3.
 
@@ -18,7 +34,9 @@ The demo ships with public-data-derived reachability for December 7–11, 2026. 
 
 | Path | Contents |
 | --- | --- |
-| `mobile-treatment-demo/dist/` | Browser UI, optimizer, and bundled Denver map and reachability data |
+| `daentra/` | Planner UI, HTTP API, worker, constraint solver, and public-data coverage builder |
+| `examples/` | Salt Lake County input and scenario files |
+| `mobile-treatment-demo/dist/` | Standalone Denver demo with bundled map and routing data |
 | `denver_momat/` | Python routing and data exports, the original schedule comparison, and its sensitivity checks |
 | [`docs/backend-architecture.md`](docs/backend-architecture.md) | Backend design, API, and implementation milestones |
 
@@ -41,4 +59,4 @@ The original comparison prioritizes reach on at least one weekday and then uses 
 - The United States Census Bureau provides household and vehicle availability estimates and geographic boundaries. [ACS table B25044](https://api.census.gov/data/2024/acs/acs5/groups/B25044.html) · [TIGER/Line block groups](https://www2.census.gov/geo/tiger/TIGER2024/BG/)
 - The City and County of Denver provides statistical neighborhood boundaries. [Denver Open Data](https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Neighborhoods/FeatureServer/0)
 
-The model estimates geographic reach. An operational schedule also depends on staffing, clinic capacity, and patients’ treatment schedules.
+Geographic reach measures which households could reach a stop under the modeled travel and check-in rules. A hospital decides which locations, hours, staffing and services are eligible for use.

@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 .cache/
+.pytest_cache/
+.ruff_cache/
+playwright-report/
 .env
 .env.*
 !.env.example
