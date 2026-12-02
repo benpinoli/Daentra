@@ -1,0 +1,3280 @@
+{
+  "week_of": "2026-12-07",
+  "feed": {
+    "feed_publisher_name": "RTD",
+    "feed_publisher_url": "https://www.rtd-denver.com",
+    "feed_lang": "en",
+    "feed_start_date": "20260927",
+    "feed_end_date": "20270102",
+    "feed_version": "Sep26-37419-23-24-20261201-160656",
+    "feed_contact_email": "bidevelopmentteam@rtd-denver.com",
+    "feed_contact_url": "https://www.rtd-denver.com/contact-us"
+  },
+  "active_services": [
+    [
+      "MT",
+      "WK"
+    ],
+    [
+      "MT",
+      "WK"
+    ],
+    [
+      "MT",
+      "WK"
+    ],
+    [
+      "MT",
+      "WK"
+    ],
+    [
+      "FR",
+      "WK"
+    ]
+  ],
+  "input_sha256": {
+    "rtd.zip": "c5ff7697e98b727b384de7a42780b60a3a84959f70638f8683b8364b4ca9dc46",
+    "colorado_bg.zip": "fe719ce2e62b05dc963a6864e2f7442cdabe3211532d2fac73813b5fedf505e1",
+    "b25044.dat": "db636e7d249d1f5c83aae67589b47f199827e2969ba6128cae101ac0d1c3e86e",
+    "b01003.dat": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+  },
+  "block_groups": 571,
+  "weight_order": [
+    "carless_households",
+    "residents"
+  ],
+  "total_weights": [
+    34584,
+    718877
+  ],
+  "published_schedule": [
+    {
+      "day": "Tue",
+      "site": "Eastside",
+      "window": "morning"
+    },
+    {
+      "day": "Wed",
+      "site": "Westside",
+      "window": "morning"
+    },
+    {
+      "day": "Thu",
+      "site": "Eastside",
+      "window": "morning"
+    },
+    {
+      "day": "Fri",
+      "site": "Westside",
+      "window": "morning"
+    }
+  ],
+  "candidate_windows": {
+    "morning": [
+      "08:00",
+      "13:15"
+    ],
+    "later": [
+      "11:45",
+      "17:00"
+    ],
+    "fixed": [
+      "05:45",
+      "13:15"
+    ]
+  },
+  "thresholds": {
+    "25": {
+      "pavilion_only": {
+        "covered_once": [
+          7885,
+          65417
+        ],
+        "covered_three_days": [
+          7885,
+          65417
+        ],
+        "covered_all_weekdays": [
+          7885,
+          65417
+        ],
+        "weighted_weekdays": [
+          39425,
+          327085
+        ]
+      },
+      "published": {
+        "covered_once": [
+          15994,
+          179222
+        ],
+        "covered_three_days": [
+          7885,
+          65417
+        ],
+        "covered_all_weekdays": [
+          7885,
+          65417
+        ],
+        "weighted_weekdays": [
+          55643,
+          554695
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {},
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            12616,
+            118697
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            57441,
+            555895
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4731,
+            53280
+          ],
+          "fewer_covered_days": [
+            3741,
+            67803
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            12616,
+            118697
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            57441,
+            555895
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4731,
+            53280
+          ],
+          "fewer_covered_days": [
+            3741,
+            67803
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            12616,
+            118697
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            57441,
+            555895
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4731,
+            53280
+          ],
+          "fewer_covered_days": [
+            3741,
+            67803
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            7967,
+            66584
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            56088,
+            563140
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            445,
+            8445
+          ],
+          "fewer_covered_days": [
+            0,
+            0
+          ]
+        },
+        "ties_on_primary_score": 550
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            11708,
+            134387
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            55625,
+            587275
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4186,
+            76248
+          ],
+          "fewer_covered_days": [
+            4286,
+            44835
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            11708,
+            134387
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            55625,
+            587275
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4186,
+            76248
+          ],
+          "fewer_covered_days": [
+            4286,
+            44835
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            11708,
+            134387
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            55625,
+            587275
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4186,
+            76248
+          ],
+          "fewer_covered_days": [
+            4286,
+            44835
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            16357,
+            186500
+          ],
+          "covered_three_days": [
+            7967,
+            66584
+          ],
+          "covered_all_weekdays": [
+            7885,
+            65417
+          ],
+          "weighted_weekdays": [
+            56088,
+            563140
+          ],
+          "gained_weekly_access": [
+            363,
+            7278
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            445,
+            8445
+          ],
+          "fewer_covered_days": [
+            0,
+            0
+          ]
+        },
+        "ties_on_primary_score": 550
+      }
+    },
+    "30": {
+      "pavilion_only": {
+        "covered_once": [
+          12177,
+          114460
+        ],
+        "covered_three_days": [
+          12177,
+          114460
+        ],
+        "covered_all_weekdays": [
+          12177,
+          114460
+        ],
+        "weighted_weekdays": [
+          60885,
+          572300
+        ]
+      },
+      "published": {
+        "covered_once": [
+          19376,
+          244557
+        ],
+        "covered_three_days": [
+          12177,
+          114460
+        ],
+        "covered_all_weekdays": [
+          12177,
+          114460
+        ],
+        "weighted_weekdays": [
+          75283,
+          832494
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {},
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            249423
+          ],
+          "covered_three_days": [
+            17033,
+            207002
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            78174,
+            893042
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            825
+          ],
+          "more_covered_days": [
+            5227,
+            98233
+          ],
+          "fewer_covered_days": [
+            2343,
+            37555
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            249423
+          ],
+          "covered_three_days": [
+            17033,
+            207002
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            78174,
+            893042
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            825
+          ],
+          "more_covered_days": [
+            5227,
+            98233
+          ],
+          "fewer_covered_days": [
+            2343,
+            37555
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250248
+          ],
+          "covered_three_days": [
+            14527,
+            151885
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            73526,
+            788629
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2721,
+            43116
+          ],
+          "fewer_covered_days": [
+            4849,
+            92672
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250248
+          ],
+          "covered_three_days": [
+            12184,
+            115155
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            75661,
+            838055
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            378,
+            6386
+          ],
+          "fewer_covered_days": [
+            0,
+            825
+          ]
+        },
+        "ties_on_primary_score": 800
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250915
+          ],
+          "covered_three_days": [
+            12184,
+            115155
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            75661,
+            837312
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            378,
+            7053
+          ],
+          "fewer_covered_days": [
+            0,
+            2235
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250915
+          ],
+          "covered_three_days": [
+            12184,
+            115155
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            75661,
+            837312
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            378,
+            7053
+          ],
+          "fewer_covered_days": [
+            0,
+            2235
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250915
+          ],
+          "covered_three_days": [
+            12184,
+            115155
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            75661,
+            837312
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            378,
+            7053
+          ],
+          "fewer_covered_days": [
+            0,
+            2235
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            19747,
+            250248
+          ],
+          "covered_three_days": [
+            12184,
+            115155
+          ],
+          "covered_all_weekdays": [
+            12177,
+            114460
+          ],
+          "weighted_weekdays": [
+            75661,
+            838055
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            378,
+            6386
+          ],
+          "fewer_covered_days": [
+            0,
+            825
+          ]
+        },
+        "ties_on_primary_score": 120
+      }
+    },
+    "35": {
+      "pavilion_only": {
+        "covered_once": [
+          16086,
+          177099
+        ],
+        "covered_three_days": [
+          16086,
+          177099
+        ],
+        "covered_all_weekdays": [
+          16086,
+          177099
+        ],
+        "weighted_weekdays": [
+          80430,
+          885495
+        ]
+      },
+      "published": {
+        "covered_once": [
+          22557,
+          315628
+        ],
+        "covered_three_days": [
+          16086,
+          177099
+        ],
+        "covered_all_weekdays": [
+          16086,
+          177099
+        ],
+        "weighted_weekdays": [
+          93372,
+          1162553
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {},
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22741,
+            321697
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93976,
+            1173511
+          ],
+          "gained_weekly_access": [
+            184,
+            6069
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            857,
+            14772
+          ],
+          "fewer_covered_days": [
+            253,
+            3814
+          ]
+        },
+        "ties_on_primary_score": 120
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22757,
+            324642
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93963,
+            1173335
+          ],
+          "gained_weekly_access": [
+            200,
+            9014
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            873,
+            17717
+          ],
+          "fewer_covered_days": [
+            282,
+            6935
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            22741,
+            321697
+          ],
+          "covered_three_days": [
+            16759,
+            185802
+          ],
+          "covered_all_weekdays": [
+            16086,
+            177099
+          ],
+          "weighted_weekdays": [
+            93976,
+            1173511
+          ],
+          "gained_weekly_access": [
+            184,
+            6069
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            857,
+            14772
+          ],
+          "fewer_covered_days": [
+            253,
+            3814
+          ]
+        },
+        "ties_on_primary_score": 120
+      }
+    },
+    "40": {
+      "pavilion_only": {
+        "covered_once": [
+          18910,
+          240399
+        ],
+        "covered_three_days": [
+          18910,
+          240399
+        ],
+        "covered_all_weekdays": [
+          18910,
+          240399
+        ],
+        "weighted_weekdays": [
+          94550,
+          1201995
+        ]
+      },
+      "published": {
+        "covered_once": [
+          24834,
+          377106
+        ],
+        "covered_three_days": [
+          18910,
+          240399
+        ],
+        "covered_all_weekdays": [
+          18910,
+          240399
+        ],
+        "weighted_weekdays": [
+          106398,
+          1475409
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {},
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381462
+          ],
+          "covered_three_days": [
+            23419,
+            341683
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110533,
+            1557037
+          ],
+          "gained_weekly_access": [
+            228,
+            4356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4737,
+            105640
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381462
+          ],
+          "covered_three_days": [
+            23419,
+            341683
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110533,
+            1557037
+          ],
+          "gained_weekly_access": [
+            228,
+            4356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4737,
+            105640
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381462
+          ],
+          "covered_three_days": [
+            23419,
+            341683
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110533,
+            1557037
+          ],
+          "gained_weekly_access": [
+            228,
+            4356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4737,
+            105640
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381462
+          ],
+          "covered_three_days": [
+            19723,
+            251810
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            107439,
+            1491176
+          ],
+          "gained_weekly_access": [
+            228,
+            4356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            1041,
+            15767
+          ],
+          "fewer_covered_days": [
+            0,
+            0
+          ]
+        },
+        "ties_on_primary_score": 550
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381980
+          ],
+          "covered_three_days": [
+            23390,
+            337574
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110504,
+            1553446
+          ],
+          "gained_weekly_access": [
+            228,
+            4874
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4708,
+            102049
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381980
+          ],
+          "covered_three_days": [
+            23390,
+            337574
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110504,
+            1553446
+          ],
+          "gained_weekly_access": [
+            228,
+            4874
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4708,
+            102049
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381980
+          ],
+          "covered_three_days": [
+            23390,
+            337574
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            110504,
+            1553446
+          ],
+          "gained_weekly_access": [
+            228,
+            4874
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            4708,
+            102049
+          ],
+          "fewer_covered_days": [
+            1415,
+            35423
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            25062,
+            381462
+          ],
+          "covered_three_days": [
+            19723,
+            251810
+          ],
+          "covered_all_weekdays": [
+            18910,
+            240399
+          ],
+          "weighted_weekdays": [
+            107439,
+            1491176
+          ],
+          "gained_weekly_access": [
+            228,
+            4356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            1041,
+            15767
+          ],
+          "fewer_covered_days": [
+            0,
+            0
+          ]
+        },
+        "ties_on_primary_score": 300
+      }
+    }
+  },
+  "walking_sensitivity_at_30_minutes": {
+    "1.15": {
+      "pavilion_only": {
+        "covered_once": [
+          13320,
+          136790
+        ],
+        "covered_three_days": [
+          13320,
+          136790
+        ],
+        "covered_all_weekdays": [
+          13320,
+          136790
+        ],
+        "weighted_weekdays": [
+          66600,
+          683950
+        ]
+      },
+      "published": {
+        "covered_once": [
+          20654,
+          272211
+        ],
+        "covered_three_days": [
+          13694,
+          142564
+        ],
+        "covered_all_weekdays": [
+          13320,
+          136790
+        ],
+        "weighted_weekdays": [
+          82016,
+          966340
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {
+        "30_minute_winner": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            20901,
+            276048
+          ],
+          "covered_three_days": [
+            18331,
+            234852
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            84620,
+            1025877
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            124,
+            1854
+          ],
+          "more_covered_days": [
+            5008,
+            97979
+          ],
+          "fewer_covered_days": [
+            2323,
+            37824
+          ]
+        },
+        "30_minute_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            13737,
+            143800
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82306,
+            970948
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            6927
+          ],
+          "fewer_covered_days": [
+            124,
+            2319
+          ]
+        }
+      },
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            15936,
+            178840
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            80282,
+            920627
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2613,
+            42432
+          ],
+          "fewer_covered_days": [
+            4718,
+            93371
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            15936,
+            178840
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            80282,
+            920627
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2613,
+            42432
+          ],
+          "fewer_covered_days": [
+            4718,
+            93371
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            15936,
+            178840
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            80282,
+            920627
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2613,
+            42432
+          ],
+          "fewer_covered_days": [
+            4718,
+            93371
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            13737,
+            143800
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82306,
+            970948
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            6927
+          ],
+          "fewer_covered_days": [
+            124,
+            2319
+          ]
+        },
+        "ties_on_primary_score": 300
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            278569
+          ],
+          "covered_three_days": [
+            13737,
+            143335
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82280,
+            969793
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            7594
+          ],
+          "fewer_covered_days": [
+            150,
+            3676
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            278569
+          ],
+          "covered_three_days": [
+            13737,
+            143335
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82280,
+            969793
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            7594
+          ],
+          "fewer_covered_days": [
+            150,
+            3676
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            278569
+          ],
+          "covered_three_days": [
+            13737,
+            143335
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82280,
+            969793
+          ],
+          "gained_weekly_access": [
+            371,
+            6358
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            7594
+          ],
+          "fewer_covered_days": [
+            150,
+            3676
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            21025,
+            277902
+          ],
+          "covered_three_days": [
+            13737,
+            143800
+          ],
+          "covered_all_weekdays": [
+            13320,
+            136790
+          ],
+          "weighted_weekdays": [
+            82306,
+            970948
+          ],
+          "gained_weekly_access": [
+            371,
+            5691
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            414,
+            6927
+          ],
+          "fewer_covered_days": [
+            124,
+            2319
+          ]
+        },
+        "ties_on_primary_score": 120
+      }
+    },
+    "1.4": {
+      "pavilion_only": {
+        "covered_once": [
+          11490,
+          101059
+        ],
+        "covered_three_days": [
+          11490,
+          101059
+        ],
+        "covered_all_weekdays": [
+          11490,
+          101059
+        ],
+        "weighted_weekdays": [
+          57450,
+          505295
+        ]
+      },
+      "published": {
+        "covered_once": [
+          18441,
+          227200
+        ],
+        "covered_three_days": [
+          11490,
+          101059
+        ],
+        "covered_all_weekdays": [
+          11490,
+          101059
+        ],
+        "weighted_weekdays": [
+          71352,
+          757577
+        ]
+      },
+      "schedules_scored": 1280,
+      "reference_schedules": {
+        "30_minute_winner": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18681,
+            231598
+          ],
+          "covered_three_days": [
+            16025,
+            190136
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            73739,
+            815300
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            66,
+            1958
+          ],
+          "more_covered_days": [
+            4841,
+            95433
+          ],
+          "fewer_covered_days": [
+            2416,
+            37064
+          ]
+        },
+        "30_minute_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            11518,
+            102371
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            71620,
+            763287
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            334,
+            7668
+          ],
+          "fewer_covered_days": [
+            66,
+            1958
+          ]
+        }
+      },
+      "carless_households": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            11518,
+            102371
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            71620,
+            763287
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            334,
+            7668
+          ],
+          "fewer_covered_days": [
+            66,
+            1958
+          ]
+        },
+        "ties_on_primary_score": 300
+      },
+      "residents": {
+        "best": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_both_sites": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_no_weekly_loss": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            13868,
+            137477
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            69769,
+            716984
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            2684,
+            42774
+          ],
+          "fewer_covered_days": [
+            4573,
+            89723
+          ]
+        },
+        "best_retime_one_shift": {
+          "schedule": [
+            {
+              "day": "Tue",
+              "site": "Eastside",
+              "window": "morning"
+            },
+            {
+              "day": "Wed",
+              "site": "Westside",
+              "window": "morning"
+            },
+            {
+              "day": "Thu",
+              "site": "Eastside",
+              "window": "later"
+            },
+            {
+              "day": "Fri",
+              "site": "Westside",
+              "window": "morning"
+            }
+          ],
+          "covered_once": [
+            18747,
+            233556
+          ],
+          "covered_three_days": [
+            11518,
+            102371
+          ],
+          "covered_all_weekdays": [
+            11490,
+            101059
+          ],
+          "weighted_weekdays": [
+            71620,
+            763287
+          ],
+          "gained_weekly_access": [
+            306,
+            6356
+          ],
+          "lost_weekly_access": [
+            0,
+            0
+          ],
+          "more_covered_days": [
+            334,
+            7668
+          ],
+          "fewer_covered_days": [
+            66,
+            1958
+          ]
+        },
+        "ties_on_primary_score": 300
+      }
+    }
+  }
+}
