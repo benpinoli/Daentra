@@ -13,7 +13,7 @@ from daentra.runtime import process_one
 from daentra.storage import Database
 
 playwright = pytest.importorskip("playwright.sync_api")
-FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver.json"
+FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver/denver.json"
 
 
 def test_planner_browser_flow(tmp_path):

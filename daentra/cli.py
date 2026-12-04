@@ -47,7 +47,7 @@ def main():
     demo.add_argument("--tenant", type=slug, default="denver")
     demo.add_argument("--program", type=slug, default="denver")
     demo.add_argument("--expected-revision", type=int, default=0)
-    demo.add_argument("--fixture", type=Path, default=Path("mobile-treatment-demo/dist/denver.json"))
+    demo.add_argument("--fixture", type=Path, default=Path("mobile-treatment-demo/dist/denver/denver.json"))
     install = subcommands.add_parser("install-program", help="Register a program and its coverage artifact")
     paths(install)
     install.add_argument("--coverage", type=Path, required=True)

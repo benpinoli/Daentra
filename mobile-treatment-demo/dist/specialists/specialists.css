@@ -1,0 +1,57 @@
+.header-inner nav [aria-current='page'] { color: var(--blue); }
+.specialist-intro { padding-block: clamp(1.8rem, 3.2vw, 3rem) 1.5rem; }
+.specialist-intro h1 { font-size: clamp(2.75rem, 6vw, 5rem); margin-block: .65rem .85rem; }
+.specialist-intro > p:last-child { max-width: 49rem; color: var(--muted); line-height: 1.6; font-size: 1.08rem; }
+.demo-workspace { display: grid; grid-template-columns: minmax(15.4rem, .62fr) minmax(0, 1.9fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: start; }
+.scenario, .result-metric { border: 1px solid var(--line); border-radius: 10px; }
+.scenario { background: var(--tint); padding: 1.25rem; }
+.scenario h2, .result-metric h2, .figure-header h2 { font: 700 1.07rem 'Segoe UI', system-ui, sans-serif; letter-spacing: -.01em; }
+.scenario form { display: grid; gap: .55rem; margin-block: 1.05rem; }
+.scenario label, .day-toolbar label { color: var(--ink); font-size: .9rem; font-weight: 650; }
+.scenario select + label { margin-top: .5rem; }
+.scenario select, .day-toolbar select { border: 1px solid #a8b7da; border-radius: 6px; background: white; color: var(--ink); min-height: 41px; padding: .45rem .65rem; font: inherit; }
+.scenario select { width: 100%; }
+.scenario-note { font-size: .94rem; line-height: 1.55; color: var(--muted); }
+.solve-note { border-top: 1px solid #c8d3ee; padding-top: .82rem; margin-top: .85rem; color: #233c94; font-size: .89rem; line-height: 1.5; }
+.result-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: .8rem; }
+.result-metric { display: grid; gap: .2rem; background: white; padding: .85rem 1.05rem; }
+.result-metric h2 { font-size: .95rem; color: var(--muted); }
+.result-metric strong { font-size: clamp(1.65rem, 4vw, 2.3rem); letter-spacing: -.055em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.result-metric span { font-size: .875rem; color: var(--muted); }
+.allocation .figure-header { border-bottom: 1px solid var(--line); }
+.day-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem; background: #f4f7ff; padding: .55rem 1.1rem; }
+.day-toolbar select { min-height: 36px; font-size: .9rem; }
+#specialist-map { display: block; width: 100%; height: clamp(295px, 33vw, 425px); }
+.allocation-legend { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; padding: .65rem 1.1rem; font-size: .85rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+.allocation-legend span { display: inline-flex; gap: .4rem; align-items: center; }
+.allocation-legend i { display: inline-block; flex: none; }
+.home-key { width: .7rem; height: .7rem; background: #2d468b; border-radius: 2px; }
+.clinic-key { width: .75rem; height: .75rem; border: 2px solid #2d468b; border-radius: 50%; }
+.line-key { width: 1.1rem; border-top: 2px dashed #2d468b; }
+.assignment-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.assignment-list li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .52rem; padding: .7rem 1.1rem .83rem; min-width: 0; }
+.assignment-list li + li { border-left: 1px solid var(--line); }
+.assignment-list i { width: .6rem; height: .6rem; margin-top: .35rem; border-radius: 2px; background: var(--specialist-color); }
+.assignment-list li strong { display: block; font-size: .9rem; }
+.assignment-list li span { display: block; font-size: .85rem; margin-top: .12rem; color: var(--muted); }
+.weekly-coverage { margin-top: 1.4rem; }
+.coverage-table { width: 100%; border-collapse: collapse; }
+.coverage-table th, .coverage-table td { border-top: 1px solid var(--line); padding: .55rem 1.1rem; text-align: right; font-variant-numeric: tabular-nums; }
+.coverage-table th { color: var(--muted); font-size: .9rem; }
+.coverage-table :first-child { text-align: left; }
+.coverage-table td:last-child { color: #2142b6; font-weight: 700; }
+.method-note { margin-block: 1.25rem 2.8rem; background: var(--tint); border-radius: 8px; padding: .85rem 1.1rem; }
+.method-note summary { font-weight: 700; cursor: pointer; }
+.method-note p { max-width: 55rem; color: var(--muted); line-height: 1.6; margin-top: .65rem; }
+
+@media (max-width: 760px) {
+  .demo-workspace { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+  .scenario, .result-metric { padding: .8rem; }
+  .assignment-list { grid-template-columns: 1fr; }
+  .assignment-list li { padding: .55rem 1rem; }
+  .assignment-list li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .coverage-table th, .coverage-table td { padding-inline: .5rem; }
+}

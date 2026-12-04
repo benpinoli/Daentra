@@ -750,10 +750,15 @@ canvas.inspectable {
     flex: 0 0 100%;
   }
   .topbar-inner {
-    height: 54px;
+    min-height: 54px;
+    height: auto;
+    padding-block: 8px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
   }
   .topbar-links {
-    gap: 0;
+    gap: 12px;
+    flex-wrap: wrap;
   }
   .place,
   .date-label {

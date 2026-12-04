@@ -10,7 +10,7 @@ from daentra.coverage import Inventory
 from daentra.denver import demo_fixture, demo_program
 from daentra.optimizer import compare, prepare, solve
 
-FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver.json"
+FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver/denver.json"
 DIGEST = "a" * 64
 MONDAY = date(2026, 12, 7)
 

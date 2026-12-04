@@ -3,12 +3,12 @@ const GAINS = ['#92c8ac', '#4f9d7b', '#287d5f', '#17624a', '#0e4d3b'];
 const LOSSES = ['#e7ab97', '#d7836b', '#c0624d', '#a44536', '#873429'];
 const VAN_COLOR = '#223c70';
 
-function paintVan(context, x, y) {
+export function paintVan(context, x, y, color = VAN_COLOR) {
   context.save();
   context.translate(x, y);
   context.beginPath();
   context.roundRect(-12, -11, 24, 21, 6);
-  context.fillStyle = VAN_COLOR;
+  context.fillStyle = color;
   context.fill();
   context.lineWidth = 2;
   context.strokeStyle = '#fff';
@@ -33,7 +33,7 @@ function paintVan(context, x, y) {
   context.restore();
 }
 
-function pathsFor(rings, closed = true) {
+export function pathsFor(rings, closed = true) {
   const path = new Path2D();
   for (const points of rings) {
     path.moveTo(points[0], points[1]);

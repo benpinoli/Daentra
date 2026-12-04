@@ -3,117 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f4">
-  <meta name="description" content="Compare mobile treatment schedules and explore changes in weekday access across Denver.">
-  <title>Mobile Care Planner · Denver</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
+  <meta name="theme-color" content="#f7f9ff">
+  <meta name="description" content="Daentra uses mathematical optimization to help hospitals deploy mobile care vehicles and allocate specialists across their service districts.">
+  <title>Daentra | Operations that multiply care</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.mjs"></script>
+  <script type="module" src="./specialists/week-preview.mjs"></script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="Mobile Care Planner home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Mobile Care Planner</a>
-      <div class="topbar-links"><span class="place"><span class="pin-icon" aria-hidden="true"></span>Denver, Colorado</span><a href="#method">Methodology</a></div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a>
+      <nav aria-label="Main navigation">
+        <a class="approach-nav" href="#approach">How it works</a>
+        <a href="#denver">Mobile care</a>
+        <a href="#specialists">Specialist demo</a>
+      </nav>
+      <a class="button button-outline header-cta" href="./denver/">Open the planner</a>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <h1 id="page-title">Plan a mobile care schedule</h1>
-        <p>Change vans and shift hours to see which Denver neighborhoods gain or lose a reachable day of care.</p>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Optimization for hospital systems</p>
+        <h1 id="hero-title">Operations that <em>multiply care.</em></h1>
+        <p class="hero-description">Daentra uses mathematical optimization to put mobile clinics and specialists where they can do the most good. Help more people access quality care with the teams, vehicles, and hours you already have.</p>
+        <a class="button button-primary" href="#denver">See the Denver demo</a>
       </div>
-      <span class="date-label">RTD service week<br><strong>Dec 7–11, 2026</strong></span>
+      <figure class="hero-photo">
+        <img src="./assets/mobile-clinic.webp" width="1440" height="960" alt="A clinician speaks with a neighbor outside a mobile clinic van.">
+      </figure>
     </section>
 
-    <div class="workspace">
-      <aside class="settings card">
-        <div class="section-title"><h2>Scenario settings</h2><button type="button" class="text-button" id="reset">Reset</button></div>
-        <form id="settings-form">
-          <fieldset class="settings-block fleet">
-            <legend>Available vans</legend>
-            <div class="segmented" aria-label="Available vans">
-              <label><input type="radio" name="fleet" value="1" checked><span>1 van</span></label>
-              <label><input type="radio" name="fleet" value="2"><span>2 vans</span></label>
-            </div>
-            <p class="field-note">Four weekday shifts per van.</p>
-          </fieldset>
-          <fieldset class="settings-block time-settings">
-            <legend>Candidate shift windows</legend>
-            <p class="field-note">The optimizer can use either window.</p>
-            <div class="time-labels" aria-hidden="true"><span>Start</span><span>End</span></div>
-            <div class="time-row">
-              <input id="start-a" aria-label="Window 1 start" type="time" min="05:30" max="20:30" step="900" value="08:00" required>
-              <span aria-hidden="true">–</span>
-              <input id="end-a" aria-label="Window 1 end" type="time" min="05:30" max="20:30" step="900" value="13:15" required>
-            </div>
-            <div class="time-row">
-              <input id="start-b" aria-label="Window 2 start" type="time" min="05:30" max="20:30" step="900" value="11:45" required>
-              <span aria-hidden="true">–</span>
-              <input id="end-b" aria-label="Window 2 end" type="time" min="05:30" max="20:30" step="900" value="17:00" required>
-            </div>
-            <p class="field-note">Use 15-minute increments and shifts of at least one hour.</p>
-          </fieldset>
-          <div class="settings-block preferences">
-            <label class="field-label" for="weights">Households to prioritize</label>
-            <select id="weights"><option value="2">Households without a vehicle</option><option value="3">All households</option></select>
-            <label class="check"><input id="both-sites" type="checkbox" checked>Serve both clinics</label>
-          </div>
-          <button class="primary-button" id="optimize" type="submit" disabled>Optimize schedule</button>
-          <p id="form-message" class="field-note form-message" role="status"></p>
-        </form>
-        <div class="fixed-settings"><strong>Fixed for this demo</strong><span>Eastside and Westside are candidate stops. Pavilion K stays open at its published hours.</span></div>
-      </aside>
-
-      <div class="dashboard" id="dashboard" aria-busy="true">
-        <section class="metrics" aria-label="Schedule comparison" aria-live="polite">
-          <div class="metric card"><h2>Household-days per van-hour</h2><strong class="metric-number" id="efficiency">—</strong><span class="metric-note" id="efficiency-base">Published schedule</span></div>
-          <div class="metric card"><h2>Added household-days per week</h2><strong class="metric-number" id="household-days">—</strong><span class="metric-note" id="household-days-base">Beyond Pavilion K alone</span></div>
-          <div class="metric card"><h2>Van service hours per week</h2><strong class="metric-number" id="hours">—</strong><span class="metric-note" id="hours-base">Published schedule</span></div>
-        </section>
-
-        <section class="card map-card" aria-labelledby="map-title">
-          <header class="panel-header"><div><h2 id="map-title">Weekday access change</h2><p>Compared with Denver Health’s published schedule</p></div><span class="travel-rule">30-min trip</span></header>
-          <div class="van-toolbar">
-            <label for="van-day">Show vans on</label>
-            <select id="van-day" disabled>
-              <option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option>
-            </select>
-            <fieldset class="segmented van-modes" id="van-mode" aria-label="Van schedule on map" disabled>
-              <label><input type="radio" name="van-schedule" id="published-vans" value="published"><span>Published</span></label>
-              <label><input type="radio" name="van-schedule" value="optimized" checked><span>Optimized</span></label>
-            </fieldset>
-            <p id="van-status" aria-live="polite">Loading van stops…</p>
-          </div>
-          <div class="map-viewport" id="map-viewport">
-            <canvas id="map" aria-label="Denver map of weekly access changes and van stops for the selected day and schedule. Use the block-group selector below for access details." aria-describedby="van-status"></canvas>
-            <div class="map-tools" aria-label="Map view controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="recenter" type="button" aria-label="Recenter map" title="Recenter map">⌂</button></div>
-            <div class="scale" id="map-scale" aria-hidden="true"></div>
-            <div id="map-popup" class="map-popup" hidden></div>
-            <p id="load-message" class="map-loading" role="status">Loading the Denver study data…</p>
-          </div>
-          <div class="map-key" aria-label="Map legend"><span><i class="legend-sample loss"></i>Fewer days</span><span><i class="legend-sample neutral"></i>No change</span><span><i class="legend-sample gain"></i>More days</span><span><i class="legend-van"></i>Scheduled van</span><span><i class="legend-site"></i>Treatment site</span></div>
-          <div class="map-inspector"><div><label for="area-select">Inspect a block group</label><select id="area-select" disabled><option value="">Choose an area</option></select></div><p id="area-details" aria-live="polite">Select a block group to see its published and scenario access.</p></div>
-        </section>
-
-        <section class="card schedule-card" aria-labelledby="schedule-title">
-          <header class="panel-header"><div><h2 id="schedule-title">Weekly van schedule</h2><p>Clinic and service hours for each weekday</p></div></header>
-          <table class="schedule-table">
-            <thead><tr><th scope="col">Day</th><th scope="col">Published</th><th scope="col">Optimized scenario</th></tr></thead>
-            <tbody id="schedule-body"></tbody>
-          </table>
-        </section>
-
-        <details class="card method" id="method">
-          <summary>How the model works</summary>
-          <div class="method-body">
-            <p>One household-day means one household has a modeled trip of 30 minutes or less to an open treatment site on one weekday. A household counts once per day, even if several sites are reachable. The optimizer maximizes household-days beyond Pavilion K’s existing weekday service, divided by total van service hours.</p>
-            <p>Each van runs four shifts per week and up to one shift per day. Each clinic hosts up to one shift per day. This is a Denver case study using Census block-group reference points, scheduled transit, and approximate walks. The figures measure potential geographic access. Appointment availability, treatment demand, site permissions, and staffing would need operator data.</p>
-            <p class="sources"><a href="https://www.denverhealth.org/services/mobile-health-centers/mobile-opioid-medication-assisted-treatment">Denver Health van schedule</a><a href="https://www.denverhealth.org/services/behavioral-and-mental-health-services/adult-services/substance-treatment-services/methadone-suboxone-opioid-treatment-services">Pavilion K hours</a><a href="https://www.rtd-denver.com/open-records/open-spatial-information/gtfs">RTD schedules</a><a href="https://api.census.gov/data/2024/acs/acs5/groups/B25044.html">2020–24 Census estimates</a><a href="https://www2.census.gov/geo/tiger/TIGER2024/BG/">Census geography</a><a href="https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Neighborhoods/FeatureServer/0">Denver neighborhoods</a></p>
-          </div>
-        </details>
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap approach-layout">
+        <h2 id="approach-title">Put care where it’s needed.</h2>
+        <div class="approach-item">
+          <span class="service-symbol vehicle-symbol" aria-hidden="true"></span>
+          <h3>Mobile care</h3>
+          <p>Choose which sites your vehicles serve, on which days, and during which hours to improve access within your service budget.</p>
+        </div>
+        <div class="approach-item">
+          <span class="service-symbol specialist-symbol" aria-hidden="true"></span>
+          <h3>Specialist coverage</h3>
+          <p>Allocate specialist time across districts around patient demand, clinician availability, and minimum coverage requirements.</p>
+          <a class="service-link" href="#specialists">Explore the specialist map</a>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="case wrap" id="denver" aria-labelledby="case-title">
+      <div class="case-copy">
+        <p class="eyebrow">Denver case study</p>
+        <h2 id="case-title">Same van.<br>More access.</h2>
+        <p>We optimized a mobile clinic’s schedule against Denver Health’s published schedule, keeping one van and 21 service hours per week.</p>
+        <div class="case-stat">
+          <strong>+20%</strong>
+          <span>modeled access beyond the fixed clinic for households without a vehicle</span>
+        </div>
+        <a class="button button-primary" href="./denver/">Try the Denver planner</a>
+      </div>
+
+      <figure class="case-figure" aria-labelledby="figure-title">
+        <header class="figure-header">
+          <div><h3 id="figure-title">Daily mobile care stops</h3><p>Denver · December 7–11, 2026</p></div>
+          <button class="button button-outline week-play" id="van-play" type="button" disabled>Play</button>
+        </header>
+        <div class="week-days" id="van-days" role="group" aria-label="Weekday shown on the van map">
+          <button type="button" aria-label="Monday" aria-pressed="true" disabled>Mon</button>
+          <button type="button" aria-label="Tuesday" aria-pressed="false" disabled>Tue</button>
+          <button type="button" aria-label="Wednesday" aria-pressed="false" disabled>Wed</button>
+          <button type="button" aria-label="Thursday" aria-pressed="false" disabled>Thu</button>
+          <button type="button" aria-label="Friday" aria-pressed="false" disabled>Fri</button>
+        </div>
+        <div class="map-frame" id="van-map-frame">
+          <canvas id="coverage-map" role="img" aria-label="Denver map of published and optimized van stops"></canvas>
+          <p class="map-status" id="map-status" role="status">Loading Denver map…</p>
+          <div class="map-legend" aria-hidden="true"><span><i class="loss-key"></i>Fewer days</span><span><i class="unchanged-key"></i>No change</span><span><i class="gain-key"></i>More days</span></div>
+        </div>
+        <ul class="week-assignments van-assignments" aria-label="Van stops for the selected day">
+          <li><i class="published-key" aria-hidden="true"></i><div><strong>Published van</strong><span id="published-stop">—</span></div></li>
+          <li><i class="optimized-key" aria-hidden="true"></i><div><strong>Optimized van</strong><span id="optimized-stop">—</span></div></li>
+        </ul>
+        <div class="comparison" aria-label="Added household-days">
+          <div class="comparison-row"><span>Published</span><span class="track"><span class="bar published-bar"></span></span><strong>14,398</strong></div>
+          <div class="comparison-row"><span>Optimized</span><span class="track"><span class="bar optimized-bar"></span></span><strong>17,289</strong></div>
+        </div>
+        <figcaption>Shading shows the change in reachable days over the full week. The totals count each day a household can reach a clinic within 30 minutes, beyond access from Pavilion K alone.</figcaption>
+      </figure>
+    </section>
+
+    <section class="specialist-preview" id="specialists" aria-labelledby="specialists-title">
+      <div class="case wrap specialist-case">
+        <div class="case-copy specialist-copy">
+          <p class="eyebrow">Illustrative Denver scenario</p>
+          <h2 id="specialists-title">A week of specialist care.</h2>
+          <p>Follow three cardiologists from their bases to clinics across five districts. The schedule changes where they go each day to cover more appointments.</p>
+          <div class="case-stat">
+            <strong>118 vs 88</strong>
+            <span>appointments covered with the same 15 weekly clinics</span>
+          </div>
+          <a class="button button-primary" href="./specialists/">Try the specialist planner</a>
+        </div>
+
+        <figure class="case-figure specialist-figure" aria-labelledby="specialist-figure-title">
+          <header class="figure-header">
+            <div><h3 id="specialist-figure-title">Daily specialist assignments</h3><p>Denver · Optimized for appointment coverage</p></div>
+            <button class="button button-outline week-play" id="week-play" type="button" disabled>Play</button>
+          </header>
+          <div class="week-days" role="group" aria-label="Weekday shown on the map">
+            <button type="button" data-weekday="0" aria-label="Monday" aria-pressed="true" disabled>Mon</button>
+            <button type="button" data-weekday="1" aria-label="Tuesday" aria-pressed="false" disabled>Tue</button>
+            <button type="button" data-weekday="2" aria-label="Wednesday" aria-pressed="false" disabled>Wed</button>
+            <button type="button" data-weekday="3" aria-label="Thursday" aria-pressed="false" disabled>Thu</button>
+            <button type="button" data-weekday="4" aria-label="Friday" aria-pressed="false" disabled>Fri</button>
+          </div>
+          <div class="map-frame" id="week-map-frame">
+            <canvas id="week-map" role="img" aria-label="Denver map of specialist assignments. The assignments are listed below."></canvas>
+            <p class="map-status" id="week-map-status" role="status">Loading Denver map…</p>
+          </div>
+          <ul class="week-assignments" id="week-assignments" aria-label="Clinic assignments for the selected day"></ul>
+          <figcaption>Lines connect each cardiologist’s base to their assigned clinic for the day.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="math" id="math" aria-labelledby="math-title">
+      <div class="wrap math-layout">
+        <div>
+          <p class="eyebrow">The math</p>
+          <h2 id="math-title">Millions of schedules.<br>A provable best.</h2>
+          <p>You choose the goal and set the rules. Maximize patient access, reduce travel, or keep coverage above a minimum. When the solver proves optimality, no feasible schedule can do better on your chosen objective under those rules.</p>
+        </div>
+        <div class="math-results">
+          <div class="math-metric">
+            <span class="formula" aria-label="Twelve to the sixth power">12<sup>6</sup></span>
+            <div><strong>2,985,984</strong><p>distinct schedules in an example with 12 choices for each of six shifts, before applying constraints.</p></div>
+          </div>
+          <div class="math-metric timing">
+            <div><strong>0.43 seconds</strong><p>from submission to the first finished poll in one local Denver benchmark with travel data already loaded.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap objectives">
+        <p class="objective-intro">In both objectives, <i>S</i> is a weekly schedule and ℱ is the set of schedules that meet the planning constraints.</p>
+        <div class="objective-grid">
+          <article class="objective">
+            <h3>Mobile care access per van-hour</h3>
+            <math class="objective-formula" display="block" aria-label="Maximize over feasible schedules the weighted sum of added reachability across block groups and weekdays divided by total van-hours">
+              <munder><mo>max</mo><mrow><mi>S</mi><mo>∈</mo><mi>ℱ</mi></mrow></munder>
+              <mfrac>
+                <mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>g</mi><mo>,</mo><mi>d</mi></mrow></munder><msub><mi>w</mi><mi>g</mi></msub><msub><mrow><mo>Δ</mo><mi>a</mi></mrow><mrow><mi>g</mi><mi>d</mi></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow>
+                <mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>h</mi><mi>s</mi></msub></mrow>
+              </mfrac>
+            </math>
+            <p>Count the newly reachable household-days beyond the fixed clinic, then divide by total van-hours. <i>w</i><sub>g</sub> counts households in the selected population in block group <i>g</i>, Δ<i>a</i><sub>gd</sub> indicates added access on day <i>d</i>, and <i>h</i><sub>s</sub> is the duration of shift <i>s</i> in hours.</p>
+          </article>
+          <article class="objective">
+            <h3>Specialist appointments covered</h3>
+            <math class="objective-formula" display="block" aria-label="Maximize over feasible schedules the sum across districts of the smaller of demand and eight times the number of clinic sessions">
+              <munder><mo>max</mo><mrow><mi>S</mi><mo>∈</mo><mi>ℱ</mi></mrow></munder>
+              <munder><mo>∑</mo><mi>r</mi></munder>
+              <mi>min</mi><mo stretchy="false">(</mo><msub><mi>D</mi><mi>r</mi></msub><mo>,</mo><mn>8</mn><msub><mi>n</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+            </math>
+            <p>Add up the appointments covered across districts. Each clinic session offers eight appointment slots. In district <i>r</i>, the model caps the slots from <i>n</i><sub>r</sub> sessions at local demand <i>D</i><sub>r</sub>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap footer">
+    <a class="wordmark" href="#top" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a>
+    <a href="./denver/#method">Denver methodology</a>
+  </footer>
 </body>
 </html>

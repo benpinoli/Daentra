@@ -7,7 +7,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock /app/
 RUN uv sync --locked --no-dev --group data --group cloud --no-install-project
 COPY daentra /app/daentra
-COPY mobile-treatment-demo/dist/denver.json /app/mobile-treatment-demo/dist/denver.json
+COPY mobile-treatment-demo/dist/denver/denver.json /app/mobile-treatment-demo/dist/denver/denver.json
 RUN uv sync --locked --no-dev --group data --group cloud \
     && useradd -r -u 10001 -m daentra \
     && mkdir -p /var/lib/daentra \

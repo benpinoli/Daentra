@@ -6,7 +6,7 @@ import pytest
 from daentra.coverage import Artifacts, S3Artifacts
 from daentra.denver import demo_fixture
 
-FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver.json"
+FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver/denver.json"
 
 
 def test_object_storage_round_trip(tmp_path):

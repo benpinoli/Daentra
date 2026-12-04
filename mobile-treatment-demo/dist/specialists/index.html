@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
+  <meta name="description" content="Compare weekly specialist schedules and see where three cardiologists travel across five example Denver districts.">
+  <title>Specialist allocation demo | Daentra</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="./specialists.css">
+  <script type="module" src="./specialists.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a>
+      <nav aria-label="Main navigation">
+        <a href="../denver/">Mobile care demo</a>
+        <a href="./" aria-current="page">Specialist demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap specialist-page" id="main">
+    <header class="specialist-intro">
+      <p class="eyebrow">Illustrative Denver scenario</p>
+      <h1>Move specialists across districts.</h1>
+      <p>Three cardiologists. Five districts. See how a hospital can reassign the same 15 weekly clinics to cover more appointments or cut specialist travel.</p>
+    </header>
+
+    <div class="demo-workspace">
+      <aside class="scenario" aria-labelledby="scenario-title">
+        <h2 id="scenario-title">Set the priorities</h2>
+        <form id="scenario-form">
+          <label for="goal">Optimize for</label>
+          <select id="goal" disabled>
+            <option value="access">Most appointments</option>
+            <option value="travel">Least travel</option>
+          </select>
+          <label for="minimum">Minimum clinics per district per week</label>
+          <select id="minimum" disabled>
+            <option value="1">1 clinic</option>
+            <option value="2">2 clinics</option>
+            <option value="3">3 clinics</option>
+          </select>
+        </form>
+        <p class="scenario-note">Each specialist runs one clinic per weekday. Each clinic offers up to eight appointments.</p>
+        <p id="solve-note" class="solve-note" role="status">Calculating the example schedules…</p>
+      </aside>
+
+      <div class="demo-results">
+        <section class="result-metrics" aria-label="Optimized weekly results with baseline comparison" aria-live="polite">
+          <div class="result-metric"><h2>Appointments covered</h2><strong id="appointments">—</strong><span id="appointments-baseline"></span></div>
+          <div class="result-metric"><h2>Specialist travel</h2><strong id="travel">—</strong><span id="travel-baseline"></span></div>
+        </section>
+
+        <section class="case-figure allocation" aria-labelledby="map-title">
+          <header class="figure-header">
+            <div><h2 id="map-title">Daily specialist assignments</h2><p>Denver, Colorado</p></div>
+            <div class="mode-switch" role="group" aria-label="Schedule shown on the map">
+              <button type="button" data-view="baseline" aria-pressed="false" disabled>Baseline</button>
+              <button type="button" data-view="optimized" aria-pressed="true" disabled>Optimized</button>
+            </div>
+          </header>
+          <div class="day-toolbar">
+            <label for="day">Show assignments for</label>
+            <select id="day" disabled>
+              <option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option>
+            </select>
+          </div>
+          <div class="map-frame specialist-map-frame">
+            <canvas id="specialist-map" role="img" aria-label="Denver map of specialist assignments. The same assignments are listed below."></canvas>
+            <p class="map-status" id="map-status" role="status">Loading Denver geography…</p>
+          </div>
+          <div class="allocation-legend" aria-label="Map legend"><span><i class="home-key"></i>Specialist base</span><span><i class="clinic-key"></i>District clinic</span><span><i class="line-key"></i>Assignment</span></div>
+          <ul class="assignment-list" id="assignment-list" aria-label="Assignments for the selected day" aria-live="polite"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="case-figure weekly-coverage" aria-labelledby="coverage-title">
+      <header class="figure-header"><div><h2 id="coverage-title">Weekly coverage by district</h2><p>Appointments each schedule can cover, capped at local demand.</p></div></header>
+      <table class="coverage-table">
+        <thead><tr><th scope="col">District</th><th scope="col">Demand</th><th scope="col">Baseline</th><th scope="col">Optimized</th></tr></thead>
+        <tbody id="coverage-body"></tbody>
+      </table>
+    </section>
+
+    <details class="method-note">
+      <summary>How the model works</summary>
+      <p>This example uses Denver geography with fictional clinics, specialist bases, and appointment demand. Lines connect each specialist’s base to the assigned clinic. Mileage is a round-trip straight-line estimate.</p>
+      <p>Each district can host at most one clinic per day. The solver considers every feasible weekly assignment by grouping partial schedules with the same clinic counts. It retains the shortest travel for each group and compares all final groups. When maximizing appointments, it breaks ties by minimizing travel. When minimizing travel, it breaks ties by maximizing appointments.</p>
+    </details>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="wordmark" href="../" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a>
+    <a href="../denver/">Mobile care demo</a>
+  </footer>
+</body>
+</html>

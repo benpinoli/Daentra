@@ -14,7 +14,7 @@ from daentra.denver import demo_fixture, demo_program
 from daentra.runtime import process_one
 from daentra.storage import LEASE_SECONDS, Database, program_from
 
-FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver.json"
+FIXTURE = Path(__file__).parents[1] / "mobile-treatment-demo/dist/denver/denver.json"
 SCENARIO = {"vans": 1, "shifts": 4, "budget_minutes": 1260, "weighting": "without_vehicle",
             "required_sites": ["eastside", "westside"],
             "windows": [{"start": 480, "end": 795}, {"start": 705, "end": 1020}]}

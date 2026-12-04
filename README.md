@@ -1,8 +1,23 @@
 # Daentra
 
-Daentra schedules mobile care vans and compares modeled access with a baseline schedule. Planners can change fleet size, hours, site requirements, and access floors. The map shows where households gain or lose reachable days. Approved plans can be downloaded as a dated schedule with site coordinates and local hours.
+Daentra helps hospitals schedule mobile clinics and allocate specialists across service districts. This repository contains the company website, both hackathon demos, and the mobile care planning backend.
 
-## Run the planner
+## Run both hackathon demos
+
+From the repository root, start a static server with Python 3.
+
+```sh
+python -m http.server 8765 --bind 127.0.0.1 --directory mobile-treatment-demo/dist
+```
+
+Open the [local homepage](http://127.0.0.1:8765/) for both animated maps and the objective functions. Open either planner to change its inputs and rerun the optimization.
+
+- [Mobile care planner](http://127.0.0.1:8765/denver/) compares published and optimized schedules for the December 7–11, 2026 Denver study. Change van count and shifts to see how neighborhood access changes.
+- [Specialist planner](http://127.0.0.1:8765/specialists/) lets you optimize appointment coverage or travel across five illustrative districts on a Denver map.
+
+Both demos run in the browser with bundled data. They require no API key or backend service.
+
+## Run the mobile care backend
 
 Use these commands from a repository checkout with Docker Compose installed.
 
@@ -18,25 +33,13 @@ For a lighter local setup, run `uv sync --locked`. Then use `uv run daentra seed
 
 [Onboard a region](docs/operator-guide.md) · [Backend architecture](docs/backend-architecture.md) · [Validation results](docs/validation.md)
 
-## Run the static Denver demo
-
-From the repository root, run the static site with Python 3.
-
-```sh
-python -m http.server 8765 --bind 127.0.0.1 --directory mobile-treatment-demo/dist
-```
-
-Open `http://127.0.0.1:8765`. Select one or two vans, choose the candidate shift hours, and optimize. Pick a weekday and use **Published / Optimized** to compare the stops and hours for that day. The map colors show the difference in reachable weekdays across the modeled week.
-
-The demo ships with public-data-derived reachability for December 7–11, 2026. It runs without an API key or a server-side optimizer.
-
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `daentra/` | Planner UI, HTTP API, worker, constraint solver, and public-data coverage builder |
 | `examples/` | Salt Lake County input and scenario files |
-| `mobile-treatment-demo/dist/` | Standalone Denver demo with bundled map and routing data |
+| [`mobile-treatment-demo/dist/`](mobile-treatment-demo/dist) | Daentra homepage, both browser planners, and their shared Denver map data |
 | `denver_momat/` | Python routing and data exports, the original schedule comparison, and its sensitivity checks |
 | [`docs/backend-architecture.md`](docs/backend-architecture.md) | Backend design, API, and implementation milestones |
 
