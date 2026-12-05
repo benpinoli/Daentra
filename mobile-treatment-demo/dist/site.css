@@ -48,6 +48,7 @@ h1 em { display: block; color: var(--blue); font-weight: inherit; }
 h2 { font-size: clamp(2.4rem, 4.3vw, 4.15rem); line-height: 1.02; }
 .hero-description, .case-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.65; font-size: clamp(1.04rem, 1.45vw, 1.2rem); max-width: 32rem; }
 .hero-description { margin-bottom: 1.6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .hero-photo { background: #e1e8f6; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 46px #1a2c5721; }
 .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.37; object-fit: cover; object-position: center; }
 

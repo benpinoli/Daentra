@@ -10,12 +10,13 @@ From the repository root, start a static server with Python 3.
 python -m http.server 8765 --bind 127.0.0.1 --directory mobile-treatment-demo/dist
 ```
 
-Open the [local homepage](http://127.0.0.1:8765/) for both animated maps and the objective functions. Open either planner to change its inputs and rerun the optimization.
+Open the [local homepage](http://127.0.0.1:8765/) for both animated maps and the objective functions. Choose a planner to change its inputs and rerun the optimization.
 
+- [County planner](http://127.0.0.1:8765/county/) takes clinic locations and weekly hours for any 2020 Census county or county equivalent in the 50 states and D.C. It uses 2020 block-group populations and a straight-line radius to estimate access and can export the optimized weekly schedule as CSV.
 - [Mobile care planner](http://127.0.0.1:8765/denver/) compares published and optimized schedules for the December 7–11, 2026 Denver study. Change van count and shifts to see how neighborhood access changes.
 - [Specialist planner](http://127.0.0.1:8765/specialists/) lets you optimize appointment coverage or travel across five illustrative districts on a Denver map.
 
-Both demos run in the browser with bundled data. They require no API key or backend service.
+The planners run in the browser with bundled data and require no API key or Daentra backend. The county planner can look up street addresses using the U.S. Census Geocoder.
 
 ## Run the mobile care backend
 
@@ -39,7 +40,7 @@ For a lighter local setup, run `uv sync --locked`. Then use `uv run daentra seed
 | --- | --- |
 | `daentra/` | Planner UI, HTTP API, worker, constraint solver, and public-data coverage builder |
 | `examples/` | Salt Lake County input and scenario files |
-| [`mobile-treatment-demo/dist/`](mobile-treatment-demo/dist) | Daentra homepage, both browser planners, and their shared Denver map data |
+| [`mobile-treatment-demo/dist/`](mobile-treatment-demo/dist) | Daentra homepage, county planner, and both Denver browser demos |
 | `denver_momat/` | Python routing and data exports, the original schedule comparison, and its sensitivity checks |
 | [`docs/backend-architecture.md`](docs/backend-architecture.md) | Backend design, API, and implementation milestones |
 
@@ -63,3 +64,10 @@ The original comparison prioritizes reach on at least one weekday and then uses 
 - The City and County of Denver provides statistical neighborhood boundaries. [Denver Open Data](https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/Neighborhoods/FeatureServer/0)
 
 Geographic reach measures which households could reach a stop under the modeled travel and check-in rules. A hospital decides which locations, hours, staffing and services are eligible for use.
+
+The county planner uses 2020 Census block-group population and internal points, 2020 Census county codes, and simplified cartographic county boundaries. Regenerate the bundled files from a repository checkout with the data dependencies installed. [TIGERweb block groups](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/Tracts_Blocks/MapServer/1) · [County codes](https://www2.census.gov/geo/docs/reference/codes2020/) · [Boundary files](https://www2.census.gov/geo/tiger/GENZ2020/shp/)
+
+```sh
+uv sync --locked --group data
+uv run --no-sync python mobile-treatment-demo/tools/build_county_data.py mobile-treatment-demo/dist/county/data
+```

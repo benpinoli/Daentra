@@ -1,0 +1,75 @@
+.header-inner nav [aria-current='page'] { color: var(--blue); }
+.county-page { padding-block: clamp(2rem, 4.5vw, 3.5rem) 2rem; }
+.county-intro { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 2rem; }
+.county-intro h1 { font-size: clamp(3.1rem, 5.8vw, 5.6rem); margin-block: .55rem .85rem; }
+.county-intro p:last-child { max-width: 44rem; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
+.county-workspace { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(1rem, 2.65vw, 2rem); }
+.county-form, .county-results { display: grid; gap: 1rem; min-width: 0; }
+.county-card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; }
+.county-card h2 { font: 700 1.1rem 'Segoe UI', system-ui, sans-serif; letter-spacing: -.018em; }
+.county-card-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.form-grid { display: grid; gap: .7rem; }
+.region-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .8rem; }
+.limits-fields, .clinic-coordinates { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .8rem; }
+.county-form label { display: grid; align-content: start; gap: .27rem; font-weight: 650; font-size: .9rem; min-width: 0; }
+.county-form label input:not([type='checkbox']), .county-form label select { width: 100%; min-height: 41px; padding: .4rem .55rem; border: 1px solid #abbad9; border-radius: 6px; color: var(--ink); background: white; font: 400 1rem 'Segoe UI', system-ui, sans-serif; }
+.county-form select:disabled { background: var(--tint); }
+.small-note { color: var(--muted); font-size: .875rem; line-height: 1.5; font-weight: 400; }
+.county-card > .small-note, .county-card-title .small-note { margin-top: .45rem; }
+.county-card button, .county-intro button, .run-bar button { cursor: pointer; }
+.county-card button:disabled, .county-intro button:disabled, .run-bar button:disabled { cursor: default; opacity: .62; }
+.small-button { min-height: 36px; padding: .35rem .68rem; }
+#clinic-list { display: grid; gap: .9rem; margin-top: .85rem; }
+.clinic-fields { margin: 0; padding: .63rem .8rem .8rem; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: #f8faff; }
+.clinic-fields > legend { padding: 0 .3rem; font-weight: 700; font-size: .9rem; }
+.clinic-heading-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem; }
+.location-label { margin-top: .72rem; grid-template-columns: auto 1fr; align-items: baseline; }
+.location-label input { grid-column: 1 / -1; }
+.clinic-actions { display: flex; gap: .25rem .85rem; flex-wrap: wrap; margin-top: .2rem; }
+.text-action { background: transparent; padding: .25rem 0; border: 0; color: var(--blue); min-height: 32px; font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+.text-action:hover:not(:disabled) { color: #142f9e; }
+.clinic-actions [aria-pressed='true'] { color: var(--deep); font-weight: 750; }
+.clinic-hours { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
+.clinic-days { margin: .7rem 0 0; padding: 0; border: 0; min-width: 0; }
+.clinic-days legend { font-weight: 650; font-size: .9rem; margin-bottom: .35rem; }
+.clinic-days div { display: flex; flex-wrap: wrap; gap: .25rem .52rem; }
+.county-form .clinic-days label { display: flex; align-items: center; gap: .22rem; font-weight: 500; min-height: 29px; }
+.clinic-days input { accent-color: var(--blue); margin: 0; }
+.run-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.run-bar p { color: var(--muted); font-size: .9rem; }
+.run-bar .error, .small-note.error { color: #8f2927; }
+
+.county-map-card { padding: 0; overflow: hidden; }
+.county-map-card header, .county-map-hint { padding: .8rem 1.1rem; }
+.county-map-frame { position: relative; background: #edf2fd; }
+#county-map { display: block; width: 100%; height: clamp(295px, 33vw, 425px); }
+#county-map[data-placing] { cursor: crosshair; }
+.map-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 600; pointer-events: none; }
+.map-empty[hidden] { display: none; }
+.county-legend { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; padding: .68rem 1.1rem; border-bottom: 1px solid var(--line); font-size: .83rem; color: var(--muted); }
+.county-legend span { display: inline-flex; align-items: center; gap: .34rem; }
+.county-legend i { width: .55rem; height: .55rem; border-radius: 50%; background: #879bc0; }
+.county-legend span:nth-child(2) i { background: #12917b; }
+.county-legend span:nth-child(3) i { background: #2149d6; border-radius: 2px; }
+.county-legend span:nth-child(4) i { background: #9c531c; border-radius: 2px; }
+.county-map-card .county-map-hint { margin: 0; }
+.county-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: .85rem .6rem; }
+.county-metrics div { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .6rem .8rem .65rem 0; }
+.county-metrics dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.county-metrics dd { color: var(--deep); font-weight: 750; font-size: clamp(1.3rem, 2.7vw, 2.1rem); letter-spacing: -.045em; margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
+.county-schedule { width: 100%; margin-top: .7rem; border-collapse: collapse; text-align: left; font-size: .935rem; }
+.county-schedule th, .county-schedule td { padding: .55rem .65rem .55rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.county-schedule td span { display: block; }
+.county-schedule .no-shift { color: var(--muted); }
+.county-method summary { cursor: pointer; font-weight: 650; }
+.county-method p { color: var(--muted); margin-top: .55rem; line-height: 1.55; }
+.county-method a { color: var(--blue); text-underline-offset: .2em; }
+
+@media (max-width: 870px) { .county-workspace { grid-template-columns: 1fr; } }
+@media (max-width: 440px) {
+  .county-card { padding-inline: .8rem; }
+  .county-map-card { padding: 0; }
+  .clinic-coordinates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clinic-coordinates label:last-child { grid-column: 1 / -1; }
+  .county-metrics dt { min-height: 2.4em; }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
+  <meta name="description" content="Plan a weekly mobile clinic schedule for a U.S. county. Add clinic locations, set available hours, and compare modeled access.">
+  <title>County planner | Daentra</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="./county.css">
+  <script type="module" src="./county.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a>
+      <nav aria-label="Main navigation"><a href="../denver/">Denver demo</a><a href="./" aria-current="page">County planner</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap county-page" id="main">
+    <header class="county-intro">
+      <div><p class="eyebrow">Mobile care planner</p><h1>Plan your county.</h1><p>Choose a county, enter the clinics you can serve, and find a weekly van schedule that reaches more residents.</p></div>
+      <button class="button button-outline" type="button" id="load-example" disabled>Load Salt Lake example</button>
+    </header>
+
+    <div class="county-workspace">
+      <form id="county-form" class="county-form">
+        <section class="county-card" aria-labelledby="area-heading">
+          <h2 id="area-heading">Service area</h2>
+          <div class="form-grid region-fields">
+            <label>State<select id="state" required disabled><option value="">Choose a state</option></select></label>
+            <label>County<select id="county" required disabled><option value="">Choose a county</option></select></label>
+          </div>
+          <p class="small-note" id="county-status" role="status">Loading the county list…</p>
+        </section>
+
+        <section class="county-card" aria-labelledby="limits-heading">
+          <h2 id="limits-heading">Fleet and service budget</h2>
+          <div class="form-grid limits-fields">
+            <label>Vans<input type="number" id="vans" min="1" max="4" value="1" required></label>
+            <label>Weekly van-hours<input type="number" id="budget" min="0.25" max="672" step="0.25" value="21" required></label>
+            <label>Coverage radius<select id="radius"><option value="1">1 mile</option><option value="3" selected>3 miles</option><option value="5">5 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="25">25 miles</option></select></label>
+          </div>
+          <p class="small-note">Coverage uses straight-line distance from Census block-group reference points.</p>
+        </section>
+
+        <section class="county-card" aria-labelledby="clinic-heading">
+          <div class="county-card-title"><h2 id="clinic-heading">Clinic locations and hours</h2><button class="button button-outline small-button" type="button" id="add-site">Add clinic</button></div>
+          <p class="small-note">Mobile stops use van-hours. Fixed clinics count toward existing access on the days they are open.</p>
+          <div id="clinic-list"></div>
+        </section>
+
+        <div class="run-bar">
+          <button class="button button-primary" id="solve" type="submit" disabled>Run optimization</button>
+          <p id="solve-status" role="status">Choose a county to start.</p>
+        </div>
+      </form>
+
+      <div class="county-results">
+        <section class="county-card county-map-card" aria-labelledby="map-heading">
+          <header class="county-card-title"><div><h2 id="map-heading">County access map</h2><p class="small-note" id="map-heading-note">Select a county to see Census block groups.</p></div></header>
+          <div class="county-map-frame">
+            <canvas id="county-map" role="img" aria-label="Map of the selected county, with Census block groups and clinic locations"></canvas>
+            <p id="map-empty" class="map-empty">Choose your service area</p>
+          </div>
+          <div class="county-legend" aria-label="Map legend"><span><i></i>Census block group</span><span><i></i>Added access</span><span><i></i>Mobile stop</span><span><i></i>Fixed clinic</span></div>
+          <p class="county-map-hint small-note" id="pin-status" role="status">Use coordinates or an address to place a clinic.</p>
+        </section>
+
+        <section class="county-card plan-results" id="plan-results" aria-labelledby="result-heading" hidden>
+          <div class="county-card-title"><h2 id="result-heading" tabindex="-1">Optimized weekly plan</h2><button class="button button-outline small-button" type="button" id="export">Download CSV</button></div>
+          <dl class="county-metrics" aria-label="Optimization results">
+            <div><dt>Added resident-days</dt><dd id="resident-days"></dd></div>
+            <div><dt>Residents gaining access</dt><dd id="residents"></dd></div>
+            <div><dt>Van-hours used</dt><dd id="hours-used"></dd></div>
+          </dl>
+          <p id="result-summary" class="small-note"></p>
+          <table class="county-schedule"><thead><tr><th scope="col">Day</th><th scope="col">Mobile clinic shifts</th></tr></thead><tbody id="schedule"></tbody></table>
+        </section>
+
+        <details class="county-card county-method">
+          <summary>How access is estimated</summary>
+          <p>Our model counts the 2020 Census population of a block group when its reference point falls within the selected straight-line radius of an open clinic. It counts residents once per day and subtracts access to any fixed clinics you enter. The optimizer maximizes added resident-days under your fleet and van-hour limits, with one shift per van per day.</p>
+          <p>Use the result for initial planning. The model estimates geographic reach using distance and does not model driving or transit times, appointment capacity, or actual visits.</p>
+          <p><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/8">2020 Census population and reference points</a> · <a href="https://www2.census.gov/geo/tiger/GENZ2020/shp/">County boundaries</a></p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <template id="clinic-template">
+    <fieldset class="clinic-fields">
+      <legend></legend>
+      <div class="clinic-heading-row"><label>Clinic name<input data-field="name" maxlength="90" required placeholder="e.g. Eastside community clinic"></label><button class="text-action remove-site" type="button">Remove</button></div>
+      <label class="location-label">Street address <span class="small-note">Optional</span><input data-field="address" maxlength="160" placeholder="Street, city, state, ZIP"></label>
+      <div class="clinic-actions"><button class="text-action geocode" type="button">Look up with U.S. Census</button><button class="text-action pick-location" type="button" aria-pressed="false" disabled>Place on map</button></div>
+      <p class="small-note address-status" role="status" hidden></p>
+      <div class="form-grid clinic-coordinates">
+        <label>Latitude<input data-field="lat" inputmode="decimal" type="number" min="-90" max="90" step="any" required></label>
+        <label>Longitude<input data-field="lon" inputmode="decimal" type="number" min="-180" max="180" step="any" required></label>
+        <label>Service type<select data-field="type"><option value="mobile">Mobile stop</option><option value="fixed">Fixed clinic</option></select></label>
+      </div>
+      <div class="form-grid clinic-hours">
+        <label>Opens<input data-field="start" type="time" step="900" value="08:00" required></label>
+        <label>Closes<input data-field="end" type="time" step="900" value="13:15" required></label>
+      </div>
+      <fieldset class="clinic-days"><legend>Available days</legend><div></div></fieldset>
+    </fieldset>
+  </template>
+
+  <footer class="wrap footer"><a class="wordmark" href="../" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a><a href="../denver/">Denver transit demo</a></footer>
+</body>
+</html>
