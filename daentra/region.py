@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import re
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -11,7 +12,7 @@ from zipfile import ZipFile
 
 import shapefile
 from pydantic import Field
-from shapely.geometry import Point, shape
+from shapely.geometry import MultiPolygon, Point, shape
 from shapely.strtree import STRtree
 
 from .contracts import Origin, Record
@@ -19,6 +20,7 @@ from .contracts import Origin, Record
 ACS_URL = ("https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/"
            "data/5YRData/acsdt5y{year}-b25044.dat")
 TIGER_URL = "https://www2.census.gov/geo/tiger/TIGER{year}/BG/tl_{year}_{state}_bg.zip"
+COUNTY_URL = "https://www2.census.gov/geo/tiger/GENZ{year}/shp/cb_{year}_us_county_500k.zip"
 
 
 class Input(Record):
@@ -80,6 +82,41 @@ class SourceCache:
 def checksum(path):
     with path.open("rb") as source:
         return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def county_boundaries(cache, year, states, boundary_file=None):
+    """Read the national Census cartographic release for the requested states."""
+    source = cache.get(boundary_file or COUNTY_URL.format(year=year), ".zip")
+    boundaries = {}
+    with ZipFile(source) as archive:
+        files = {}
+        for suffix in ("shp", "shx", "dbf"):
+            names = [name for name in archive.namelist() if name.lower().endswith(f".{suffix}")]
+            if len(names) != 1:
+                raise ValueError("The county archive must contain one county shapefile")
+            files[suffix] = io.BytesIO(archive.read(names[0]))
+        with shapefile.Reader(**files) as reader:
+            fields = {field[0] for field in reader.fields}
+            if not {"GEOID", "NAMELSAD"} <= fields:
+                raise ValueError("County boundaries need GEOID and NAMELSAD fields")
+            for entry in reader.iterShapeRecords():
+                geoid = entry.record["GEOID"]
+                if geoid[:2] not in states:
+                    continue
+                name = entry.record["NAMELSAD"].strip()
+                if not re.fullmatch(r"[0-9]{5}", geoid) or not name or geoid in boundaries:
+                    raise ValueError(f"Invalid or duplicate county identifier {geoid}")
+                geometry = shape(entry.shape.__geo_interface__)
+                if geometry.geom_type == "Polygon":
+                    geometry = MultiPolygon([geometry])
+                west, south, east, north = geometry.bounds
+                if (geometry.geom_type != "MultiPolygon" or geometry.is_empty or not geometry.is_valid
+                        or not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90)):
+                    raise ValueError(f"County {geoid} must have a valid WGS84 polygon")
+                boundaries[geoid] = {"geoid": geoid, "name": name, "geometry": geometry.wkt}
+    if {geoid[:2] for geoid in boundaries} != set(states):
+        raise ValueError("The county archive is missing one or more requested states")
+    return list(boundaries.values()), checksum(source)
 
 
 def estimates(path, counties, states=()):

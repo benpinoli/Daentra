@@ -1,5 +1,6 @@
 import os
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
@@ -8,7 +9,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 
 from daentra.api import create_app
-from daentra.contracts import Scenario
+from daentra.catalog import Catalog
+from daentra.contracts import Coverage, Scenario
 from daentra.coverage import Artifacts
 from daentra.denver import demo_fixture, demo_program
 from daentra.runtime import process_one
@@ -19,6 +21,58 @@ SCENARIO = {"vans": 1, "shifts": 4, "budget_minutes": 1260, "weighting": "withou
             "required_sites": ["eastside", "westside"],
             "windows": [{"start": 480, "end": 795}, {"start": 705, "end": 1020}]}
 ENDPOINT = "/api/programs/denver"
+
+
+def test_county_routing_catalog(tmp_path):
+    postgres = os.environ.get("DAENTRA_TEST_DATABASE_URL")
+    if not postgres:
+        pytest.skip("County routing catalog requires PostgreSQL with PostGIS")
+    from daentra.build_coverage import Region
+
+    server = create_engine(postgres)
+    schema = f"test_counties_{uuid4().hex}"
+    with server.begin() as conn:
+        conn.exec_driver_sql(f"CREATE SCHEMA {schema}")
+    database = Database(server.url.update_query_dict({"options": f"-csearch_path={schema},public"}))
+    try:
+        catalog = Catalog(database)
+        catalog.initialize()
+        county = {"geoid": "49035", "name": "Salt Lake County",
+                  "geometry": "MULTIPOLYGON (((-112 40, -111 40, -111 41, -112 40)))"}
+        catalog.replace_counties(2024, [county], "a" * 64)
+        day = date(2026, 12, 7)
+        assert catalog.counties(2024, "49", day)[0]["routing"] == []
+        assert catalog.county(2024, "49035")["geometry"]["type"] == "MultiPolygon"
+        assert catalog.county(2024, "49036") is None
+
+        site = {"id": "downtown", "name": "Test stop", "lat": 40.76, "lon": -111.89}
+        source = {"location": "streets.osm.pbf", "attribution": "Walk network"}
+        region = Region(name="Salt Lake", week=day, weekdays=[0], timezone="America/Denver", census_year=2024,
+                        counties={"49035": "Salt Lake County"}, sites=[site], streets=source,
+                        grid={"start": 480, "end": 540})
+        inputs = {"streets": f"Walk network sha256:{'b' * 64}", "households": f"2024 ACS sha256:{'c' * 64}",
+                  "tiger-49": f"2024 TIGER/Line sha256:{'d' * 64}"}
+        coverage = Coverage(name=region.name, week=day, timezone=region.timezone, mode="walk", grid=region.grid,
+                            dates=[day], sites=[site], origins=[{"id": "490351001001", "area": "Salt Lake County",
+                                                                "households": 20}],
+                            profiles=[{"date": day, "site": "downtown", "masks": "AQEBAQE="}], sources=inputs)
+        artifacts = Artifacts(tmp_path)
+        digest = artifacts.put(coverage)
+        inventory = artifacts.load(digest)
+        with pytest.raises(ValueError, match="clinic locations"):
+            catalog.register_routing("salt-lake", region.model_copy(update={"sites": []}), digest, inventory)
+        assert catalog.register_routing("salt-lake", region, digest, inventory)["known_origins"] == 1
+        assert catalog.county(2024, "49035", day)["routing"][0]["coverage_digest"] == digest
+        assert catalog.county(2024, "49035", date(2026, 12, 8))["routing"] == []
+        catalog.replace_counties(2024, [county], "e" * 64)
+        assert catalog.county(2024, "49035", day)["routing"] == []
+        catalog.register_routing("salt-lake", region, digest, inventory)
+        assert catalog.county(2024, "49035", day)["routing"][0]["coverage_digest"] == digest
+    finally:
+        database.engine.dispose()
+        with server.begin() as conn:
+            conn.exec_driver_sql(f"DROP SCHEMA {schema} CASCADE")
+        server.dispose()
 
 
 @pytest.fixture

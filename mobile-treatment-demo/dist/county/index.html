@@ -8,6 +8,7 @@
   <title>County planner | Daentra</title>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="./county.css">
+  <link rel="stylesheet" href="./county-model.css">
   <script type="module" src="./county.mjs"></script>
 </head>
 <body>
@@ -22,7 +23,7 @@
   <main class="wrap county-page" id="main">
     <header class="county-intro">
       <div><p class="eyebrow">Mobile care planner</p><h1>Plan your county.</h1><p>Choose a county, enter the clinics you can serve, and find a weekly van schedule that reaches more residents.</p></div>
-      <button class="button button-outline" type="button" id="load-example" disabled>Load Salt Lake example</button>
+      <button class="button button-outline" type="button" id="load-example" disabled>Try Salt Lake transit pilot</button>
     </header>
 
     <div class="county-workspace">
@@ -34,6 +35,8 @@
             <label>County<select id="county" required disabled><option value="">Choose a county</option></select></label>
           </div>
           <p class="small-note" id="county-status" role="status">Loading the county list…</p>
+          <label class="coverage-model">Access model<select id="coverage-model"><option value="distance">Distance screening</option><option value="transit" disabled>Salt Lake walking and transit pilot</option></select></label>
+          <p class="small-note" id="coverage-note">Estimates access using straight-line distance from Census block-group reference points.</p>
         </section>
 
         <section class="county-card" aria-labelledby="limits-heading">
@@ -41,14 +44,16 @@
           <div class="form-grid limits-fields">
             <label>Vans<input type="number" id="vans" min="1" max="4" value="1" required></label>
             <label>Weekly van-hours<input type="number" id="budget" min="0.25" max="672" step="0.25" value="21" required></label>
-            <label>Coverage radius<select id="radius"><option value="1">1 mile</option><option value="3" selected>3 miles</option><option value="5">5 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="25">25 miles</option></select></label>
+            <label id="radius-field">Coverage radius<select id="radius"><option value="1">1 mile</option><option value="3" selected>3 miles</option><option value="5">5 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="25">25 miles</option></select></label>
+            <label id="shift-field" hidden>Weekly shifts<input type="number" id="shifts" min="1" max="20" value="4" disabled required></label>
           </div>
-          <p class="small-note">Coverage uses straight-line distance from Census block-group reference points.</p>
+          <label class="coverage-model" id="weight-field" hidden>Households to prioritize<select id="weighting" disabled><option value="without_vehicle">Without a vehicle</option><option value="households">All households</option></select></label>
+          <p class="small-note" id="budget-note">The weekly van-hours are a maximum.</p>
         </section>
 
         <section class="county-card" aria-labelledby="clinic-heading">
           <div class="county-card-title"><h2 id="clinic-heading">Clinic locations and hours</h2><button class="button button-outline small-button" type="button" id="add-site">Add clinic</button></div>
-          <p class="small-note">Mobile stops use van-hours. Fixed clinics count toward existing access on the days they are open.</p>
+          <p class="small-note">Enter an entrance and an available time window for each stop. Add a row for a different time window. Fixed clinics count toward existing access.</p>
           <div id="clinic-list"></div>
         </section>
 
@@ -72,18 +77,18 @@
         <section class="county-card plan-results" id="plan-results" aria-labelledby="result-heading" hidden>
           <div class="county-card-title"><h2 id="result-heading" tabindex="-1">Optimized weekly plan</h2><button class="button button-outline small-button" type="button" id="export">Download CSV</button></div>
           <dl class="county-metrics" aria-label="Optimization results">
-            <div><dt>Added resident-days</dt><dd id="resident-days"></dd></div>
-            <div><dt>Residents gaining access</dt><dd id="residents"></dd></div>
+            <div><dt id="reach-label">Added resident-days</dt><dd id="resident-days"></dd></div>
+            <div><dt id="people-label">Residents gaining access</dt><dd id="residents"></dd></div>
             <div><dt>Van-hours used</dt><dd id="hours-used"></dd></div>
           </dl>
-          <p id="result-summary" class="small-note"></p>
+          <p id="result-summary" class="small-note"></p><p id="routing-summary" class="small-note" hidden></p>
           <table class="county-schedule"><thead><tr><th scope="col">Day</th><th scope="col">Mobile clinic shifts</th></tr></thead><tbody id="schedule"></tbody></table>
         </section>
 
         <details class="county-card county-method">
           <summary>How access is estimated</summary>
           <p>Our model counts the 2020 Census population of a block group when its reference point falls within the selected straight-line radius of an open clinic. It counts residents once per day and subtracts access to any fixed clinics you enter. The optimizer maximizes added resident-days under your fleet and van-hour limits, with one shift per van per day.</p>
-          <p>Use the result for initial planning. The model estimates geographic reach using distance and does not model driving or transit times, appointment capacity, or actual visits.</p>
+          <p>The Salt Lake transit pilot estimates trips by walking and scheduled transit for December 7–11, 2026. Its four example entrances have precomputed travel data. The model compares plans within the selected van, shift, and hour limits.</p>
           <p><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/8">2020 Census population and reference points</a> · <a href="https://www2.census.gov/geo/tiger/GENZ2020/shp/">County boundaries</a></p>
         </details>
       </div>
@@ -91,7 +96,7 @@
   </main>
 
   <template id="clinic-template">
-    <fieldset class="clinic-fields">
+    <details class="clinic-entry" open><summary></summary><fieldset class="clinic-fields">
       <legend></legend>
       <div class="clinic-heading-row"><label>Clinic name<input data-field="name" maxlength="90" required placeholder="e.g. Eastside community clinic"></label><button class="text-action remove-site" type="button">Remove</button></div>
       <label class="location-label">Street address <span class="small-note">Optional</span><input data-field="address" maxlength="160" placeholder="Street, city, state, ZIP"></label>
@@ -107,7 +112,7 @@
         <label>Closes<input data-field="end" type="time" step="900" value="13:15" required></label>
       </div>
       <fieldset class="clinic-days"><legend>Available days</legend><div></div></fieldset>
-    </fieldset>
+    </fieldset></details>
   </template>
 
   <footer class="wrap footer"><a class="wordmark" href="../" aria-label="Daentra home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Daentra</a><a href="../denver/">Denver transit demo</a></footer>

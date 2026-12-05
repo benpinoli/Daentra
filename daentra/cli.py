@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import os
+from datetime import date
 from pathlib import Path
 
 import uvicorn
@@ -34,6 +35,17 @@ def get_catalog(enabled):
     return Catalog(runtime()[0]) if enabled else None
 
 
+def census_vintage(command):
+    command.add_argument("--year", type=int, required=True, choices=range(2020, 2101), metavar="YEAR")
+
+
+def census_states(command):
+    selection = command.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--state", action="append", help="State FIPS. Repeat to import multiple states.")
+    selection.add_argument("--nationwide", action="store_true", help="Import the 50 states and Washington, D.C.")
+    command.add_argument("--cache", type=Path, default=Path(".cache/sources"))
+
+
 def main():
     parser = argparse.ArgumentParser(prog="daentra")
     subcommands = parser.add_subparsers(dest="command", required=True)
@@ -60,13 +72,24 @@ def main():
     region_paths(publish)
     publish.add_argument("--config", type=Path, required=True)
     census = subcommands.add_parser("import-census", help="Load a shared Census vintage into PostGIS")
-    census.add_argument("--year", type=int, required=True)
-    selection = census.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--state", action="append", help="State FIPS. Repeat to import multiple states.")
-    selection.add_argument("--nationwide", action="store_true", help="Import the 50 states and Washington, D.C.")
-    census.add_argument("--cache", type=Path, default=Path(".cache/sources"))
+    census_vintage(census)
+    census_states(census)
     census.add_argument("--acs-file", help="Optional path to a pinned ACS B25044 public snapshot")
     census.add_argument("--tiger-file", action="append", default=[], metavar="STATE=PATH", help="Pin a TIGER snapshot")
+    counties = subcommands.add_parser("import-counties", help="Load versioned Census county boundaries into PostGIS")
+    census_vintage(counties)
+    census_states(counties)
+    counties.add_argument("--boundary-file", help="Optional path to a pinned Census county boundary ZIP")
+    county_list = subcommands.add_parser("list-counties", help="Show county availability and dated routing coverage")
+    census_vintage(county_list)
+    location = county_list.add_mutually_exclusive_group()
+    location.add_argument("--state", help="Limit the list to a two-digit Census state FIPS")
+    location.add_argument("--county", help="Show a five-digit county GEOID and its display geometry")
+    county_list.add_argument("--date", type=date.fromisoformat, help="List routing coverage for this service date")
+    routing = subcommands.add_parser("register-routing", help="Register dated coverage in the shared routing catalog")
+    routing.add_argument("--region-id", type=slug, required=True)
+    routing.add_argument("--region", type=Path, required=True)
+    routing.add_argument("--coverage", type=Path, required=True)
     token = subcommands.add_parser("token", help="Create a token and print it once")
     token.add_argument("--tenant", type=slug, required=True)
     token.add_argument("--role", choices=("viewer", "planner", "admin"), required=True)
@@ -85,17 +108,27 @@ def main():
                 parser.error(f"Install the data dependencies with uv sync --group data. {exc}")
             print(json.dumps(build_file(args.region, args.cache, args.output, args.refresh, get_catalog(args.catalog))))
             return
-        if args.command == "import-census":
+        if args.command in {"import-census", "import-counties"}:
             from .catalog import US_STATES, Catalog
-            from .region import SourceCache, census_origins, state_demographics
+            from .region import (
+                SourceCache,
+                census_origins,
+                county_boundaries,
+                state_demographics,
+            )
 
             states = US_STATES if args.nationwide else list(dict.fromkeys(args.state))
-            if not set(states) <= set(US_STATES) | {"72"} or not 2020 <= args.year <= 2100:
-                parser.error("Supply supported Census state codes and a valid vintage")
-            overrides = dict(entry.split("=", 1) for entry in args.tiger_file)
+            if not set(states) <= set(US_STATES) | {"72"}:
+                parser.error("Supply supported Census state codes")
             catalog = Catalog(runtime()[0])
             catalog.initialize()
             cache = SourceCache(args.cache, Path.cwd())
+            if args.command == "import-counties":
+                boundaries, digest = county_boundaries(cache, args.year, states, args.boundary_file)
+                count = catalog.replace_counties(args.year, boundaries, digest)
+                print(json.dumps({"vintage": args.year, "counties": count, "source_digest": digest}))
+                return
+            overrides = dict(entry.split("=", 1) for entry in args.tiger_file)
             weights = state_demographics(cache, args.year, states, args.acs_file)
             for state in states:
                 origins, sources = census_origins(cache, args.year, {}, args.acs_file, overrides, states={state},
@@ -104,7 +137,27 @@ def main():
                 print(json.dumps({"state": state, "counties": count, "origins": len(origins)}), flush=True)
             return
         database, artifacts = runtime()
-        if args.command == "worker":
+        if args.command in {"list-counties", "register-routing"}:
+            from .catalog import Catalog
+
+            catalog = Catalog(database)
+            catalog.initialize()
+            if args.command == "list-counties":
+                if args.county:
+                    result = catalog.county(args.year, args.county, args.date)
+                    if result is None:
+                        raise ValueError("This county and Census vintage are not in the catalog")
+                else:
+                    result = catalog.counties(args.year, args.state, args.date)
+            else:
+                from .build_coverage import Region
+
+                region = Region.model_validate_json(args.region.read_bytes())
+                coverage = Coverage.model_validate_json(args.coverage.read_bytes())
+                digest = artifacts.put(coverage)
+                result = catalog.register_routing(args.region_id, region, digest, artifacts.load(digest))
+            print(json.dumps(result, default=str))
+        elif args.command == "worker":
             if not 0.1 <= args.solve_seconds <= 120 or not 0.05 <= args.poll_seconds <= 30:
                 parser.error("Worker solve limit must be 0.1–120 seconds and poll interval 0.05–30 seconds")
             worker_loop(database, artifacts, args.solve_seconds, args.poll_seconds)

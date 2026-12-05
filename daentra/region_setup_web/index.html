@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daentra · Set up a planning region</title>
+  <link rel="stylesheet" href="setup.css">
+  <script type="module" src="setup.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="/planner/">Daentra</a>
+      <nav aria-label="Planner navigation">
+        <a href="/planner/">Schedule planner</a>
+        <button id="sign-out" type="button" class="quiet" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <h1>Set up a planning region</h1>
+      <p>Register clinic entrances and hours for an available service week. The planner will build walking and transit coverage for those locations.</p>
+    </header>
+
+    <section class="card login" id="connection" aria-labelledby="login-heading">
+      <h2 id="login-heading">Administrator sign-in</h2>
+      <form id="sign-in" class="signin-form">
+        <label>Organization access token<input id="access-token" type="password" autocomplete="off" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <p id="connection-status" class="status" role="status"></p>
+
+    <form id="region-form" hidden>
+      <fieldset id="setup-fields" class="setup-fields">
+        <section class="card" aria-labelledby="program-heading">
+          <h2 id="program-heading">Program and service week</h2>
+          <div class="program-grid">
+            <label>Region and week<select id="template" required></select></label>
+            <p id="template-details" class="muted"></p>
+            <label>Program name<input id="program-name" type="text" maxlength="160" required></label>
+            <label>Program ID<input id="program-id" type="text" maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*" placeholder="e.g. salt-lake-mobile-care" required></label>
+            <label><span>Expected revision <span class="optional">Optional</span></span><input id="expected-revision" type="number" min="1" step="1" aria-describedby="revision-help"></label>
+            <p class="muted" id="revision-help">Leave blank for a new program. Enter the current revision to update an existing program.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="clinics-heading">
+          <header class="card-header">
+            <div><h2 id="clinics-heading">Clinic entrances and hours</h2><p>Use the actual entrance coordinates. Add separate hours for different days or service types.</p></div>
+            <button id="add-clinic" type="button" class="secondary">Add clinic</button>
+          </header>
+          <div id="clinic-list"></div>
+        </section>
+
+        <div class="actions"><button id="publish" type="submit">Build coverage and save program</button></div>
+      </fieldset>
+      <p id="publish-status" class="status" role="status"></p>
+    </form>
+
+    <section class="card saved" id="saved" aria-labelledby="saved-heading" hidden>
+      <h2 id="saved-heading" tabindex="-1">Program ready</h2>
+      <p id="saved-summary"></p>
+      <a class="button" href="/planner/">Open schedule planner</a>
+    </section>
+  </main>
+
+  <template id="clinic-template">
+    <fieldset class="clinic">
+      <legend class="clinic-title"></legend>
+      <div class="clinic-grid">
+        <label>Clinic name<input data-field="name" type="text" maxlength="160" required></label>
+        <label>Clinic ID<input data-field="id" type="text" maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*" placeholder="Generated from name"></label>
+        <label>Entrance latitude<input data-field="lat" type="number" min="-90" max="90" step="any" placeholder="40.76080" required></label>
+        <label>Entrance longitude<input data-field="lon" type="number" min="-180" max="180" step="any" placeholder="-111.89100" required></label>
+      </div>
+      <div class="window-list"></div>
+      <div class="row-actions">
+        <button type="button" class="secondary add-window">Add hours</button>
+        <button type="button" class="quiet remove-clinic">Remove clinic</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="window-template">
+    <fieldset class="window">
+      <legend class="window-title"></legend>
+      <div class="window-grid">
+        <label>Service type<select data-field="kind"><option value="candidate">Eligible mobile stop</option><option value="fixed">Fixed clinic</option><option value="baseline">Baseline mobile stop</option></select></label>
+        <label>Opens<input data-field="start" type="time" value="08:00" required></label>
+        <label>Closes<input data-field="end" type="time" value="13:15" required></label>
+      </div>
+      <div class="day-row"><fieldset class="day-field"><legend>Days</legend><div class="weekdays"></div></fieldset><button type="button" class="quiet remove-window">Remove hours</button></div>
+    </fieldset>
+  </template>
+</body>
+</html>

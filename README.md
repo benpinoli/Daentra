@@ -12,7 +12,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory mobile-treatment-demo/di
 
 Open the [local homepage](http://127.0.0.1:8765/) for both animated maps and the objective functions. Choose a planner to change its inputs and rerun the optimization.
 
-- [County planner](http://127.0.0.1:8765/county/) takes clinic locations and weekly hours for any 2020 Census county or county equivalent in the 50 states and D.C. It uses 2020 block-group populations and a straight-line radius to estimate access and can export the optimized weekly schedule as CSV.
+- [County planner](http://127.0.0.1:8765/county/) lets you find clinic entrances on a street map, enter weekly hours, and export an optimized schedule. Distance screening uses 2020 Census county equivalents across the 50 states and D.C. The dated Salt Lake pilot also offers walking and transit results at four example entrances.
 - [Mobile care planner](http://127.0.0.1:8765/denver/) compares published and optimized schedules for the December 7–11, 2026 Denver study. Change van count and shifts to see how neighborhood access changes.
 - [Specialist planner](http://127.0.0.1:8765/specialists/) lets you optimize appointment coverage or travel across five illustrative districts on a Denver map.
 
@@ -33,6 +33,8 @@ Open [the local planner](http://127.0.0.1:8000/planner/) and sign in with the to
 For a lighter local setup, run `uv sync --locked`. Then use `uv run daentra seed-denver` and `uv run daentra token --tenant denver --role admin --subject "Local planner"`. Start `uv run daentra worker` in one terminal and `uv run daentra serve` in another. This uses SQLite and local coverage files. The API schema is at [the local API docs](http://127.0.0.1:8000/docs).
 
 [Onboard a region](docs/operator-guide.md) · [Backend architecture](docs/backend-architecture.md) · [Validation results](docs/validation.md)
+
+The authenticated regional setup screen builds new walking and transit coverage from clinic entrances and hours using a trusted, dated region template. Start the backend with `DAENTRA_REGION_TEMPLATES` pointing to a folder of `*.region.json` files, then open [Regional setup](http://127.0.0.1:8000/setup/) with an admin token. The Salt Lake region file in `examples/` supplies a pilot template. Setup installs a program for the existing schedule planner.
 
 ## Repository layout
 
@@ -65,7 +67,7 @@ The original comparison prioritizes reach on at least one weekday and then uses 
 
 Geographic reach measures which households could reach a stop under the modeled travel and check-in rules. A hospital decides which locations, hours, staffing and services are eligible for use.
 
-The county planner uses 2020 Census block-group population and internal points, 2020 Census county codes, and simplified cartographic county boundaries. Regenerate the bundled files from a repository checkout with the data dependencies installed. [TIGERweb block groups](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/Tracts_Blocks/MapServer/1) · [County codes](https://www2.census.gov/geo/docs/reference/codes2020/) · [Boundary files](https://www2.census.gov/geo/tiger/GENZ2020/shp/)
+The county planner uses 2020 Census block-group population and internal points, 2020 Census county codes, and simplified cartographic county boundaries. The street basemap uses locally bundled MapLibre with OpenFreeMap tiles and OpenStreetMap attribution. Regenerate the bundled county files from a repository checkout with the data dependencies installed. [TIGERweb block groups](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/Tracts_Blocks/MapServer/1) · [County codes](https://www2.census.gov/geo/docs/reference/codes2020/) · [Boundary files](https://www2.census.gov/geo/tiger/GENZ2020/shp/) · [OpenFreeMap](https://openfreemap.org/)
 
 ```sh
 uv sync --locked --group data

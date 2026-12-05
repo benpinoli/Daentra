@@ -2,6 +2,8 @@
 
 ## Register a program
 
+For a browser-based setup, point `DAENTRA_REGION_TEMPLATES` to a folder of trusted `*.region.json` files and open `/setup/` with an admin token. Select the region template, add clinic entrance coordinates and dated hours, and create the program. The server selects the Census, street, and transit inputs from the template and builds coverage for the new locations. `DAENTRA_REGION_SOURCE_CACHE` can point to the existing download and walking-graph cache. Set `DAENTRA_REGION_USE_CATALOG=1` to use the installed PostGIS Census estimates. Programs created in setup can be opened in the existing planner.
+
 Prepare a regional file like [the Salt Lake example](../examples/salt-lake.region.json). Set the Monday date, service days, time zone, Census year, and counties used to score access. Supply each site’s entrance coordinates. List the public GTFS feeds that serve the area and an OpenStreetMap PBF extract with a buffer around the study area. Omit the transit list for a walking-only study. Specify local GeoJSON polygons and an `area_name_field` to label results by neighborhood. The builder assigns a block group to a neighborhood using its Census reference point.
 
 Prepare a program file like [the Salt Lake schedule](../examples/salt-lake.program.json). Enter the operator-approved candidate, fixed, and baseline hours for that week. Each record uses local minutes after midnight. A shift may run until midnight. Split overnight service into dated schedules and have the operator confirm the resulting operating rules. Set `baseline_label` if the comparison schedule is illustrative. The Salt Lake example uses hypothetical sites and hours.
@@ -26,6 +28,22 @@ uv run daentra publish-region --catalog --tenant pilot --program salt-lake --reg
 ```
 
 Repeat `--state` to import multiple states, or use `--nationwide` for the 50 states and Washington, D.C. Each state is published atomically. The regional builder checks the household and TIGER hashes for consistency across the selected counties. Artifacts already used by plan runs remain pinned by checksum.
+
+## Publish county maps and routing coverage
+
+County display geometry and block-group household estimates have separate imports. The county import uses the Census Bureau's 1:500,000 cartographic boundaries, which are suitable for map display. Use matching vintages in the county and household catalogs. Both import commands support `--nationwide` for the 50 states and Washington, D.C. [Census cartographic boundaries](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html)
+
+```sh
+uv run daentra import-counties --year 2024 --state 49
+uv run daentra import-census --year 2024 --state 49
+uv run daentra build-coverage --catalog --region examples/salt-lake.region.json --output .cache/salt-lake.coverage.json
+uv run daentra register-routing --region-id salt-lake --region examples/salt-lake.region.json --coverage .cache/salt-lake.coverage.json
+uv run daentra list-counties --year 2024 --county 49035 --date 2026-12-07
+```
+
+Use the pinned road and transit inputs in the [validation notes](validation.md) to reproduce the dated Salt Lake example. For a new service week, set the regional configuration to dates supported by the feeds. Add an adjacent county to the region when its residents should count toward the objective. Keep nearby roads and transit connections in the extracts so trips can cross the study boundary.
+
+`list-counties` returns county names, Census origin availability, and routed releases for the requested date. A routed release covers its recorded clinic entrances, service dates, and travel-time limit. A different clinic entrance needs newly calculated coverage. Give a public clinic inventory a separate region ID from hospital-managed programs. Register a release after reviewing sample trips and the count of block groups linked to the walking network. Use the same artifact store as the planning backend. The existing program workflow continues to manage candidate hours and planning permissions.
 
 ## Schedule and approve
 

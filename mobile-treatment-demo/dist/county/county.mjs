@@ -1,24 +1,63 @@
 import { createCountyMap } from './map.mjs';
+import { loadSaltLake, matchSaltLakeSite, optimizeSaltLake } from './salt-lake.mjs';
 import { days, optimize } from './solver.mjs';
 
 const element = id => document.getElementById(id);
 const form = element('county-form');
 const stateSelect = element('state');
 const countySelect = element('county');
+const modelSelect = element('coverage-model');
 const clinicList = element('clinic-list');
 const solveStatus = element('solve-status');
 const clock = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
 const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const stateFiles = new Map();
+const saltLakeCode = '49035';
 const maxClinics = 10;
 let countyIndex;
 let county;
 let pendingCounty = 0;
 let placing;
 let result;
+let transitData;
+let modeRequest = 0;
 
 const field = (row, key) => row.querySelector(`[data-field="${key}"]`);
 const siteRows = () => Array.from(clinicList.children);
+const transitMode = () => modelSelect.value === 'transit';
+const selectedVans = () => element('vans').valueAsNumber;
+const selectedBudget = () => Math.round(element('budget').valueAsNumber * 60);
+
+async function setModel() {
+  const request = ++modeRequest;
+  const isTransit = transitMode();
+  element('shift-field').hidden = !isTransit;
+  element('shifts').disabled = !isTransit;
+  element('weight-field').hidden = !isTransit;
+  element('weighting').disabled = !isTransit;
+  element('radius-field').hidden = isTransit;
+  element('budget-note').textContent = isTransit ? 'The transit pilot uses the exact number of shifts and van-hours entered.' :
+    'The weekly van-hours are a maximum.';
+  element('solve').disabled = !county || (isTransit && !transitData);
+  resetResult();
+  const note = element('coverage-note');
+  if (!isTransit) {
+    message(note, 'Estimates access using straight-line distance from Census block-group reference points.');
+    return true;
+  }
+  message(note, 'Loading walking and transit coverage…');
+  try {
+    transitData ??= await loadSaltLake();
+    if (request !== modeRequest) return false;
+    message(note, 'December 7–11, 2026 · 30-minute modeled trips · four example clinic entrances.');
+    element('solve').disabled = !county;
+    return true;
+  } catch (error) {
+    if (request === modeRequest) message(note, 'The transit study could not load. Choose Distance screening to continue.', true);
+    console.error(error);
+    return false;
+  }
+}
 
 async function readData(filename) {
   const response = await fetch(new URL(`./data/${filename}.json`, import.meta.url));
@@ -49,10 +88,15 @@ function coordinates(row) {
 }
 
 function visibleSites() {
-  return siteRows().flatMap(row => {
+  const pins = new Map();
+  for (const row of siteRows()) {
     const point = coordinates(row);
-    return point ? [{ ...point, name: field(row, 'name').value.trim(), fixed: field(row, 'type').value === 'fixed' }] : [];
-  });
+    if (!point) continue;
+    const fixed = field(row, 'type').value === 'fixed';
+    const key = `${point.lat},${point.lon},${fixed}`;
+    if (!pins.has(key)) pins.set(key, { ...point, name: field(row, 'name').value.trim(), fixed });
+  }
+  return [...pins.values()];
 }
 
 const draw = createCountyMap(element('county-map'), (lon, lat) => {
@@ -94,6 +138,9 @@ async function selectCounty() {
   const request = ++pendingCounty;
   const code = countySelect.value;
   county = undefined;
+  modelSelect.options[1].disabled = code !== saltLakeCode;
+  if (modelSelect.options[1].disabled) modelSelect.value = 'distance';
+  setModel();
   element('solve').disabled = true;
   element('map-empty').hidden = false;
   element('map-empty').textContent = code ? 'Loading county geography…' : 'Choose your service area';
@@ -113,9 +160,8 @@ async function selectCounty() {
     element('map-heading-note').textContent = `${county.name}, ${county.state}`;
     message(element('county-status'), `${number.format(people)} residents across ${number.format(county.points.length)} block groups in the 2020 Census.`);
     element('map-empty').hidden = true;
-    element('solve').disabled = false;
     for (const row of siteRows()) row.querySelector('.pick-location').disabled = false;
-    resetResult();
+    await setModel();
   } catch (error) {
     if (request !== pendingCounty) return;
     message(element('county-status'), 'County data could not load. Re-select the county to retry.', true);
@@ -185,20 +231,30 @@ function updateClinicLabels() {
   element('add-site').disabled = rows.length >= maxClinics;
   for (const [index, row] of rows.entries()) {
     row.querySelector('legend').textContent = `Clinic ${index + 1}`;
+    updateClinicSummary(row, index);
     row.querySelector('.remove-site').disabled = rows.length === 1;
     row.querySelector('.remove-site').setAttribute('aria-label', `Remove clinic ${index + 1}`);
   }
 }
 
+function updateClinicSummary(row, index = siteRows().indexOf(row)) {
+  const name = field(row, 'name').value.trim() || `Clinic ${index + 1}`;
+  const start = field(row, 'start').value;
+  const end = field(row, 'end').value;
+  row.querySelector('summary').textContent = start && end ? `${name} · ${formatTime(parseTime(start))}–${formatTime(parseTime(end))}` : name;
+}
+
 function addSite(site = {}) {
   const row = element('clinic-template').content.firstElementChild.cloneNode(true);
-  for (const [key, value] of Object.entries(site)) field(row, key).value = value;
+  const { available = [0, 1, 2, 3, 4], collapsed = false, ...fields } = site;
+  row.open = !collapsed;
+  for (const [key, value] of Object.entries(fields)) field(row, key).value = value;
   for (const [index, day] of days.entries()) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = index;
-    input.checked = index < 5;
+    input.checked = available.includes(index);
     input.setAttribute('aria-label', day);
     label.append(input, day.slice(0, 3));
     row.querySelector('.clinic-days div').append(label);
@@ -247,6 +303,7 @@ function formatTime(value) {
 }
 
 function showResult() {
+  const isTransit = transitMode();
   const tbody = element('schedule');
   tbody.replaceChildren();
   for (const [index, day] of days.entries()) {
@@ -268,13 +325,20 @@ function showResult() {
     }
   }
   element('resident-days').textContent = number.format(result.added);
-  element('residents').textContent = number.format(result.residents);
+  element('reach-label').textContent = isTransit ? 'Added household-days' : 'Added resident-days';
+  element('people-label').textContent = isTransit ? 'Households gaining access' : 'Residents gaining access';
+  element('residents').textContent = number.format(isTransit ? result.households : result.residents);
   element('hours-used').textContent = number.format(result.minutes / 60);
   element('export').disabled = !result.minutes;
-  element('result-summary').textContent = result.minutes ? 'Optimal under the entered limits and coverage model.' :
+  const difference = isTransit ? result.added - result.baselineAdded : 0;
+  const baseline = isTransit ? ` ${number.format(result.baselineAdded)} added household-days in the illustrative baseline (${number.format(result.baselineMinutes / 60)} van-hours). This plan ${difference === 0 ? 'matches that reach' : `adds ${number.format(Math.abs(difference))} ${difference > 0 ? 'more' : 'fewer'} household-days`}.` : '';
+  element('result-summary').textContent = result.minutes ? `Optimal under the entered limits and coverage model.${baseline}` :
     'No eligible shifts fit the budget and add access under these inputs.';
+  const routing = element('routing-summary');
+  routing.hidden = !isTransit;
+  routing.textContent = isTransit ? `Routing coverage includes ${number.format(result.coverage.knownOrigins)} of ${number.format(result.coverage.totalOrigins)} block groups.` : '';
   element('plan-results').hidden = false;
-  draw(county, visibleSites(), result);
+  draw(isTransit ? { ...county, points: result.points } : county, visibleSites(), result);
   message(solveStatus, 'Plan calculated.');
   element('result-heading').focus();
 }
@@ -291,8 +355,9 @@ function hhmm(minutes) {
 
 element('export').addEventListener('click', () => {
   if (!result?.minutes) return;
-  const rows = [['Day', 'Clinic', 'Start local', 'End local', 'Latitude', 'Longitude'],
-    ...result.plan.flatMap((stops, index) => stops.map(stop => [days[index], stop.name, hhmm(stop.start), hhmm(stop.end), stop.lat, stop.lon]))];
+  const rows = [['Day', 'Service date', 'Clinic', 'Start local', 'End local', 'Latitude', 'Longitude'],
+    ...result.plan.flatMap((stops, index) => stops.map(stop => [days[index], result.dates?.[index] ?? '',
+      stop.name, hhmm(stop.start), hhmm(stop.end), stop.lat, stop.lon]))];
   const link = document.createElement('a');
   const url = URL.createObjectURL(new Blob([rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n'], { type: 'text/csv' }));
   link.href = url;
@@ -301,25 +366,46 @@ element('export').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+function runTransit(sites) {
+  const choices = [], fixed = [];
+  for (const row of sites) {
+    const entrance = matchSaltLakeSite(transitData, row.lat, row.lon);
+    if (!entrance) throw new Error(`${row.name} is outside the four mapped pilot entrances. Use Distance screening for a new location.`);
+    if (row.days.some(day => day >= transitData.dates.length)) {
+      throw new Error('The transit study covers Monday to Friday. Choose weekdays to use this study.');
+    }
+    const shifts = row.days.map(day => ({ site: entrance.id, day, start: row.start, end: row.end }));
+    (row.fixed ? fixed : choices).push(...shifts);
+  }
+  return optimizeSaltLake(transitData, { choices, fixed, vans: selectedVans(), budget: selectedBudget(),
+    shifts: element('shifts').valueAsNumber, weighting: element('weighting').value });
+}
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!county) return;
   try {
     const sites = siteRows().map(readSite);
     if (sites.every(site => site.fixed)) throw new Error('Add at least one mobile stop.');
-    result = optimize(county.points, sites, { vans: element('vans').valueAsNumber,
-      budget: Math.round(element('budget').valueAsNumber * 60), radius: Number(element('radius').value) });
+    result = transitMode() ? runTransit(sites) : optimize(county.points, sites, { vans: selectedVans(),
+      budget: selectedBudget(), radius: Number(element('radius').value) });
     showResult();
   } catch (error) {
     message(solveStatus, error.message, true);
   }
 });
 form.addEventListener('input', event => {
+  const clinic = event.target.closest('.clinic-entry');
+  if (clinic) updateClinicSummary(clinic);
   if (event.target.matches('[data-field="lat"], [data-field="lon"]')) {
     event.target.closest('.clinic-fields').querySelector('.address-status').hidden = true;
   }
   resetResult();
 });
+form.addEventListener('invalid', event => {
+  const row = event.target.closest('.clinic-entry');
+  if (row) row.open = true;
+}, true);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && placing) setPinMode();
 });
@@ -328,23 +414,47 @@ stateSelect.addEventListener('change', () => {
   selectCounty();
 });
 countySelect.addEventListener('change', selectCounty);
+modelSelect.addEventListener('change', setModel);
 element('add-site').addEventListener('click', () => {
   field(addSite(), 'name').focus();
   resetResult();
 });
 
-element('load-example').addEventListener('click', () => {
-  stateSelect.value = '49';
-  setCountyOptions();
-  countySelect.value = '49035';
-  clinicList.replaceChildren();
-  addSite({ name: 'Downtown example stop', lat: 40.7608, lon: -111.891 });
-  addSite({ name: 'West Valley example stop', lat: 40.6985, lon: -111.956 });
-  addSite({ name: 'Central example clinic', lat: 40.756, lon: -111.865, type: 'fixed', end: '15:00' });
-  element('vans').value = '1';
-  element('budget').value = '21';
-  element('radius').value = '3';
-  selectCounty();
+element('load-example').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    stateSelect.value = '49';
+    setCountyOptions();
+    countySelect.value = saltLakeCode;
+    modelSelect.value = 'distance';
+    await selectCounty();
+    if (!county || countySelect.value !== saltLakeCode) return;
+    modelSelect.value = 'transit';
+    if (!await setModel()) return;
+
+    const groups = new Map();
+    for (const [type, shifts] of [['mobile', transitData.candidate], ['fixed', transitData.fixed]]) {
+      for (const { site, day, start, end } of shifts) {
+        const key = `${type}/${site}/${start}/${end}`;
+        const entry = groups.get(key) ?? { type, site, start: hhmm(start), end: hhmm(end), available: [] };
+        entry.available.push(day);
+        groups.set(key, entry);
+      }
+    }
+    clinicList.replaceChildren();
+    for (const { site, ...row } of groups.values()) {
+      const entrance = transitData.sites.find(entry => entry.id === site);
+      addSite({ ...row, name: entrance.name, lat: entrance.lat, lon: entrance.lon, collapsed: true });
+    }
+    element('vans').value = '1';
+    element('budget').value = '21';
+    element('shifts').value = '4';
+    element('weighting').value = 'without_vehicle';
+    form.requestSubmit();
+  } finally {
+    button.disabled = false;
+  }
 });
 
 addSite();

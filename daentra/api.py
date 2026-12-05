@@ -14,10 +14,12 @@ from pydantic import Field
 
 from .contracts import Digest, Key, Program, Record, Scenario
 from .optimizer import prepare, validate_program
+from .region_setup import configure_region_setup
 from .runtime import runtime
 from .storage import Conflict, approval_digest, program_from
 
 WEB = Path(__file__).with_name("web")
+REGION_SETUP_WEB = Path(__file__).with_name("region_setup_web")
 RUN_ID = Annotated[str, Field(pattern=r"^[a-f0-9]{32}$")]
 bearer = HTTPBearer(auto_error=False)
 
@@ -56,7 +58,7 @@ def create_app(database=None, artifacts=None):
         response.headers["Referrer-Policy"] = "same-origin"
         if request.url.path.startswith("/api"):
             response.headers["Cache-Control"] = "no-store"
-        if request.url.path.startswith("/planner"):
+        if request.url.path.startswith(("/planner", "/setup")):
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
             )
@@ -73,6 +75,7 @@ def create_app(database=None, artifacts=None):
         return authenticate
 
     viewer, planner, admin = (Depends(require(role)) for role in Role)
+    configure_region_setup(app, database, artifacts, admin)
 
     def get_program(account, program_id):
         row = database.get_program(account["tenant"], program_id)
@@ -214,6 +217,8 @@ def create_app(database=None, artifacts=None):
 
     if WEB.is_dir():
         app.mount("/planner", StaticFiles(directory=WEB, html=True), name="planner")
+    if REGION_SETUP_WEB.is_dir():
+        app.mount("/setup", StaticFiles(directory=REGION_SETUP_WEB, html=True), name="region-setup")
     return app
 
 
